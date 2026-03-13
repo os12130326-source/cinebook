@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - Login & Sign Up</title>
+    <!-- गूगल फॉन्ट्स for different fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* अॅनिमेटेड बॅकग्राउंड */
+        .animated-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .animated-bg span {
+            position: absolute;
+            display: block;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -100px;
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* मुख्य कंटेनर */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 80px 20px 40px;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* भाषा निवडक */
+        .language-selector {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .lang-btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-size: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            transform: scale(1.05);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* कार्ड कंटेनर */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 700px;
+            perspective: 1000px;
+            width: 100%;
+            margin: 40px 0;
+        }
+
+        /* मुख्य कार्ड */
+        .main-card {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transform-style: preserve-3d;
+            transition: all 0.5s ease;
+            animation: cardFloat 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-15px) rotateX(2deg); }
+        }
+
+        /* लोगो */
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 58px;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 3px 3px 6px rgba(0,0,0,0.3); }
+            50% { text-shadow: 0 0 30px rgba(255,255,255,0.8), 0 0 20px rgba(255,215,0,0.5); }
+        }
+
+        .logo span {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: gold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* टॅब बटणे */
+        .tab-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 700;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .tab-btn:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.5);
+            transform: scale(1.02);
+        }
+
+        /* फॉर्म */
+        .form-container {
+            transition: all 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 24px;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 20px 20px 20px 60px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 60px;
+            font-size: 17px;
+            color: white;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.4);
+            transform: scale(1.02);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 300;
+        }
+
+        .form-group input:focus + i {
+            color: #ff6b6b;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        /* पासवर्ड आय */
+        .password-eye {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            font-size: 24px;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+
+        .password-eye:hover {
+            color: #ff6b6b;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        /* रिमेंबर मी आणि फॉरगॉट पासवर्ड */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+            font-size: 16px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff6b6b;
+        }
+
+        .forgot-link {
+            color: gold;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+            transform: translateX(5px);
+        }
+
+        /* सबमिट बटण */
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border: none;
+            border-radius: 60px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+            text-transform: uppercase;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.7s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* सोशल लॉगिन */
+        .social-login {
+            margin-top: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-login p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 25px;
+            position: relative;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+        }
+
+        .social-login p::before {
+            left: 0;
+        }
+
+        .social-login p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .social-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 28px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-8px) scale(1.15);
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border-color: transparent;
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.5);
+        }
+
+        /* साइन अप एक्स्ट्रा फील्ड्स */
+        .name-fields {
+            display: flex;
+            gap: 20px;
+        }
+
+        .name-fields .form-group {
+            flex: 1;
+        }
+
+        .terms {
+            margin: 25px 0 20px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .terms input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #ff6b6b;
+        }
+
+        .terms a {
+            color: gold;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .terms a:hover {
+            color: #ff6b6b;
+            text-decoration: underline;
+            transform: scale(1.05);
+        }
+
+        /* मेसेज बॉक्स */
+        .message-box {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 15px;
+            display: none;
+            animation: slideIn 0.5s ease;
+            font-weight: 600;
+            text-align: center;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-box.success {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            display: block;
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        .message-box.error {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            color: white;
+            display: block;
+            box-shadow: 0 10px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        /* अॅनिमेटेड स्टार्स */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
+        }
+
+        /* शूटिंग स्टार */
+        .shooting-star {
+            position: absolute;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.8), transparent);
+            animation: shoot 5s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes shoot {
+            0% {
+                transform: translateX(100%) translateY(-100%) rotate(45deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-1000%) translateY(1000%) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* फूटर */
+        .footer {
+            position: relative;
+            z-index: 10;
+            color: rgba(255, 255, 255, 0.8);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 15px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .footer a {
+            color: gold;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: #ff6b6b;
+        }
+
+        /* रिस्पॉन्सिव्ह डिझाइन */
+        @media (max-width: 768px) {
+            .main-card {
+                padding: 35px 25px;
+                margin: 20px 0;
+            }
+
+            .name-fields {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .language-selector {
+                top: 10px;
+                right: 10px;
+                padding: 8px;
+                flex-wrap: wrap;
+                max-width: 95%;
+            }
+
+            .lang-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+
+            .logo h1 {
+                font-size: 42px;
+            }
+
+            .logo span {
+                font-size: 16px;
+            }
+
+            .tab-btn {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .form-group input {
+                padding: 18px 18px 18px 55px;
+                font-size: 15px;
+            }
+
+            .submit-btn {
+                padding: 18px;
+                font-size: 18px;
+            }
+
+            .social-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-card {
+                padding: 25px 20px;
+            }
+
+            .language-selector {
+                top: 5px;
+                right: 5px;
+                padding: 5px;
+            }
+
+            .lang-btn {
+                padding: 6px 12px;
+                font-size: 10px;
+            }
+
+            .logo h1 {
+                font-size: 36px;
+            }
+
+            .tab-btn {
+                font-size: 14px;
+                padding: 12px;
+            }
+
+            .form-options {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+
+        /* स्क्रोलबार स्टाइलिंग */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ff5252, #ff6b6b);
+        }
+    </style>
+</head>
+<body>
+    <!-- अॅनिमेटेड बॅकग्राउंड -->
+    <div class="animated-bg" id="animatedBg"></div>
+
+    <!-- स्टार्स -->
+    <div class="stars" id="stars"></div>
+
+    <!-- शूटिंग स्टार -->
+    <div class="shooting-star" style="top: 10%; left: -10%; animation-delay: 2s;"></div>
+    <div class="shooting-star" style="top: 30%; left: -20%; animation-delay: 4s;"></div>
+    <div class="shooting-star" style="top: 60%; left: -5%; animation-delay: 6s;"></div>
+    <div class="shooting-star" style="top: 80%; left: -15%; animation-delay: 8s;"></div>
+
+    <!-- भाषा निवडक -->
+    <div class="language-selector">
+        <button class="lang-btn active" onclick="changeLanguage('marathi')" id="langMarathi">🇮🇳 मराठी</button>
+        <button class="lang-btn" onclick="changeLanguage('hindi')" id="langHindi">🇮🇳 हिंदी</button>
+        <button class="lang-btn" onclick="changeLanguage('english')" id="langEnglish">🇬🇧 English</button>
+    </div>
+
+    <div class="container">
+        <div class="card-container">
+            <div class="main-card">
+                <!-- लोगो -->
+                <div class="logo">
+                    <h1>CineBook</h1>
+                    <span id="logoSlogan">तुमचं स्वप्न, आमचं सिनेमा</span>
+                </div>
+
+                <!-- टॅब बटणे -->
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab('login')" id="loginTab">🔐 लॉगिन</button>
+                    <button class="tab-btn" onclick="switchTab('signup')" id="signupTab">📝 साइन अप</button>
+                </div>
+
+                <!-- लॉगिन फॉर्म -->
+                <div id="loginForm" class="form-container">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <i>📧</i>
+                            <input type="email" id="loginEmail" placeholder="ईमेल" required>
+                        </div>
+
+                        <div class="form-group">
+                            <i>🔒</i>
+                            <input type="password" id="loginPassword" placeholder="पासवर्ड" required>
+                            <span class="password-eye" onclick="togglePassword('loginPassword')">👁️</span>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="rememberMe">
+                                <span id="rememberText">🔖 लक्षात ठेवा</span>
+                            </label>
+                            <a href="#" class="forgot-link" id="forgotPassword">❓ पासवर्ड विसरलात?</a>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="loginBtn">🚀 लॉगिन करा</button>
+                    </form>
+                </div>
+
+                <!-- साइन अप फॉर्म -->
+                <div id="signupForm" class="form-container" style="display: none;">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="name-fields">
+                            <div class="form-group">
+                                <i>👤</i>
+                                <input type="text" id="firstName" placeholder="नाव" required>
+                            </div>
+                            <div class="form-group">
+                                <i>👤</i>
+                                <input type="text" id="lastName" placeholder="आडनाव" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <i>📧</i>
+                            <input type="email" id="signupEmail" placeholder="ईमेल" required>
+                        </div>
+
+                        <div class="form-group">
+                            <i>📱</i>
+                            <input type="tel" id="phone" placeholder="मोबाईल नंबर" required pattern="[0-9]{10}">
+                        </div>
+
+                        <div class="form-group">
+                            <i>🔒</i>
+                            <input type="password" id="signupPassword" placeholder="पासवर्ड" required>
+                            <span class="password-eye" onclick="togglePassword('signupPassword')">👁️</span>
+                        </div>
+
+                        <div class="form-group">
+                            <i>🔒</i>
+                            <input type="password" id="confirmPassword" placeholder="पासवर्ड पुन्हा टाका" required>
+                            <span class="password-eye" onclick="togglePassword('confirmPassword')">👁️</span>
+                        </div>
+
+                        <div class="terms">
+                            <input type="checkbox" id="terms" required>
+                            <span id="termsText">✅ मी </span>
+                            <a href="#" id="termsLink">📜 नियम व अटी</a>
+                            <span id="termsAccept"> मान्य करतो</span>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="signupBtn">✨ साइन अप करा</button>
+                    </form>
+                </div>
+
+                <!-- सोशल लॉगिन -->
+                <div class="social-login">
+                    <p id="socialText">🌐 किंवा याद्वारे लॉगिन करा</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">🐦</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">🔍</a>
+                    </div>
+                </div>
+
+                <!-- मेसेज बॉक्स -->
+                <div id="messageBox" class="message-box"></div>
+            </div>
+        </div>
+
+        <!-- फूटर -->
+        <footer class="footer">
+            <p>© 2024 CineBook - <a href="#">तुमचं स्वप्न, आमचं सिनेमा</a> | <a href="#">मदत</a> | <a href="#">संपर्क</a> | <a href="#">अ‍ॅप डाउनलोड करा</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // अॅनिमेटेड बॅकग्राउंड तयार करा
+        function createAnimatedBg() {
+            const bg = document.getElementById('animatedBg');
+            for (let i = 0; i < 40; i++) {
+                const span = document.createElement('span');
+                const size = Math.random() * 40 + 15;
+                span.style.width = size + 'px';
+                span.style.height = size + 'px';
+                span.style.left = Math.random() * 100 + '%';
+                span.style.animationDelay = Math.random() * 15 + 's';
+                span.style.animationDuration = Math.random() * 15 + 20 + 's';
+                span.style.background = `rgba(255, 255, 255, ${Math.random() * 0.2})`;
+                bg.appendChild(span);
+            }
+        }
+
+        // स्टार्स तयार करा
+        function createStars() {
+            const stars = document.getElementById('stars');
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 4 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                star.style.animationDuration = Math.random() * 3 + 2 + 's';
+                stars.appendChild(star);
+            }
+        }
+
+        // भाषा बदलण्यासाठी डेटा
+        const languageData = {
+            marathi: {
+                slogan: 'तुमचं स्वप्न, आमचं सिनेमा',
+                loginTab: '🔐 लॉगिन',
+                signupTab: '📝 साइन अप',
+                email: 'ईमेल',
+                password: 'पासवर्ड',
+                remember: '🔖 लक्षात ठेवा',
+                forgot: '❓ पासवर्ड विसरलात?',
+                loginBtn: '🚀 लॉगिन करा',
+                firstName: 'नाव',
+                lastName: 'आडनाव',
+                phone: 'मोबाईल नंबर',
+                confirmPass: 'पासवर्ड पुन्हा टाका',
+                terms1: '✅ मी ',
+                terms2: ' मान्य करतो',
+                signupBtn: '✨ साइन अप करा',
+                socialText: '🌐 किंवा याद्वारे लॉगिन करा',
+                loginSuccess: '🎉 लॉगिन यशस्वी! तुमचं स्वागत आहे!',
+                signupSuccess: '🎊 साइन अप यशस्वी! कृपया लॉगिन करा!',
+                errorEmail: '⚠️ कृपया वैध ईमेल टाका',
+                errorPassword: '⚠️ पासवर्ड किमान ६ अक्षरांचा असावा',
+                errorMatch: '⚠️ पासवर्ड जुळत नाहीत',
+                errorTerms: '⚠️ कृपया नियम व अटी मान्य करा',
+                errorPhone: '⚠️ कृपया १० अंकांचा मोबाईल नंबर टाका'
+            },
+            hindi: {
+                slogan: 'आपका सपना, हमारा सिनेमा',
+                loginTab: '🔐 लॉगिन',
+                signupTab: '📝 साइन अप',
+                email: 'ईमेल',
+                password: 'पासवर्ड',
+                remember: '🔖 याद रखें',
+                forgot: '❓ पासवर्ड भूल गए?',
+                loginBtn: '🚀 लॉगिन करें',
+                firstName: 'नाम',
+                lastName: 'उपनाम',
+                phone: 'मोबाइल नंबर',
+                confirmPass: 'पासवर्ड फिर से डालें',
+                terms1: '✅ मैं ',
+                terms2: ' स्वीकार करता हूँ',
+                signupBtn: '✨ साइन अप करें',
+                socialText: '🌐 या इससे लॉगिन करें',
+                loginSuccess: '🎉 लॉगिन सफल! आपका स्वागत है!',
+                signupSuccess: '🎊 साइन अप सफल! कृपया लॉगिन करें!',
+                errorEmail: '⚠️ कृपया वैध ईमेल डालें',
+                errorPassword: '⚠️ पासवर्ड कम से कम ६ अक्षर का होना चाहिए',
+                errorMatch: '⚠️ पासवर्ड मेल नहीं खाते',
+                errorTerms: '⚠️ कृपया नियम व शर्तें स्वीकार करें',
+                errorPhone: '⚠️ कृपया १० अंकों का मोबाइल नंबर डालें'
+            },
+            english: {
+                slogan: 'Your Dream, Our Cinema',
+                loginTab: '🔐 LOGIN',
+                signupTab: '📝 SIGN UP',
+                email: 'Email',
+                password: 'Password',
+                remember: '🔖 Remember me',
+                forgot: '❓ Forgot password?',
+                loginBtn: '🚀 Login',
+                firstName: 'First Name',
+                lastName: 'Last Name',
+                phone: 'Mobile Number',
+                confirmPass: 'Confirm Password',
+                terms1: '✅ I accept the ',
+                terms2: '',
+                signupBtn: '✨ Sign Up',
+                socialText: '🌐 Or login with',
+                loginSuccess: '🎉 Login Successful! Welcome back!',
+                signupSuccess: '🎊 Sign up Successful! Please login!',
+                errorEmail: '⚠️ Please enter a valid email',
+                errorPassword: '⚠️ Password must be at least 6 characters',
+                errorMatch: '⚠️ Passwords do not match',
+                errorTerms: '⚠️ Please accept terms & conditions',
+                errorPhone: '⚠️ Please enter 10 digit mobile number'
+            }
+        };
+
+        let currentLang = 'marathi';
+
+        // भाषा बदला
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // बटन्स अपडेट करा
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`).classList.add('active');
+
+            // कंटेंट अपडेट करा
+            const data = languageData[lang];
+            
+            document.getElementById('logoSlogan').textContent = data.slogan;
+            document.getElementById('loginTab').innerHTML = data.loginTab;
+            document.getElementById('signupTab').innerHTML = data.signupTab;
+            
+            // लॉगिन फॉर्म
+            document.getElementById('loginEmail').placeholder = data.email;
+            document.getElementById('loginPassword').placeholder = data.password;
+            document.getElementById('rememberText').innerHTML = data.remember;
+            document.getElementById('forgotPassword').innerHTML = data.forgot;
+            document.getElementById('loginBtn').innerHTML = data.loginBtn;
+            
+            // साइन अप फॉर्म
+            document.getElementById('firstName').placeholder = data.firstName;
+            document.getElementById('lastName').placeholder = data.lastName;
+            document.getElementById('signupEmail').placeholder = data.email;
+            document.getElementById('phone').placeholder = data.phone;
+            document.getElementById('signupPassword').placeholder = data.password;
+            document.getElementById('confirmPassword').placeholder = data.confirmPass;
+            document.getElementById('termsText').innerHTML = data.terms1;
+            document.getElementById('termsAccept').innerHTML = data.terms2;
+            document.getElementById('signupBtn').innerHTML = data.signupBtn;
+            
+            document.getElementById('socialText').innerHTML = data.socialText;
+            document.getElementById('termsLink').innerHTML = lang === 'english' ? '📜 Terms & Conditions' : (lang === 'hindi' ? '📜 नियम व शर्तें' : '📜 नियम व अटी');
+        }
+
+        // टॅब स्विच करा
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const loginTab = document.getElementById('loginTab');
+            const signupTab = document.getElementById('signupTab');
+
+            if (tab === 'login') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+                loginTab.classList.remove('active');
+                signupTab.classList.add('active');
+            }
+        }
+
+        // पासवर्ड टॉगल करा
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.type === 'password' ? 'text' : 'password';
+            input.type = type;
+        }
+
+        // मेसेज शो करा
+        function showMessage(message, type) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.className = `message-box ${type}`;
+            
+            setTimeout(() => {
+                messageBox.style.display = 'none';
+            }, 3000);
+        }
+
+        // लॉगिन हँडल करा
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+            
+            // वैधता तपासा
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage(languageData[currentLang].errorEmail, 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(languageData[currentLang].errorPassword, 'error');
+                return;
+            }
+            
+            // सिम्युलेटेड लॉगिन
+            showMessage(languageData[currentLang].loginSuccess, 'success');
+            
+            // रीसेट फॉर्म
+            event.target.reset();
+        }
+
+        // साइन अप हँडल करा
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+            const terms = document.getElementById('terms').checked;
+            
+            // वैधता तपासा
+            if (!email.includes('@') || !email.includes('.')) {
+                showMessage(languageData[currentLang].errorEmail, 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showMessage(languageData[currentLang].errorPassword, 'error');
+                return;
+            }
+            
+            if (password !== confirmPass) {
+                showMessage(languageData[currentLang].errorMatch, 'error');
+                return;
+            }
+            
+            if (!terms) {
+                showMessage(languageData[currentLang].errorTerms, 'error');
+                return;
+            }
+            
+            if (!/^\d{10}$/.test(phone)) {
+                showMessage(languageData[currentLang].errorPhone, 'error');
+                return;
+            }
+            
+            // सिम्युलेटेड साइन अप
+            showMessage(languageData[currentLang].signupSuccess, 'success');
+            
+            // रीसेट फॉर्म
+            event.target.reset();
+            
+            // लॉगिन टॅबवर स्विच करा
+            setTimeout(() => switchTab('login'), 2000);
+        }
+
+        // फॉरगॉट पासवर्ड
+        document.getElementById('forgotPassword').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert(currentLang === 'marathi' ? '📧 पासवर्ड रीसेट लिंक तुमच्या ईमेलवर पाठवली जाईल' : 
+                  currentLang === 'hindi' ? '📧 पासवर्ड रीसेट लिंक आपके ईमेल पर भेजी जाएगी' : 
+                  '📧 Password reset link will be sent to your email');
+        });
+
+        // पेज लोड झाल्यावर
+        window.onload = function() {
+            createAnimatedBg();
+            createStars();
+            changeLanguage('marathi');
+            
+            // स्क्रोल पोझिशन सेव करा
+            if (sessionStorage.getItem('scrollPosition')) {
+                window.scrollTo(0, sessionStorage.getItem('scrollPosition'));
+            }
+        };
+
+        // स्क्रोल पोझिशन सेव करा
+        window.addEventListener('scroll', function() {
+            sessionStorage.setItem('scrollPosition', window.scrollY);
+        });
+
+        // टर्म्स लिंक
+        document.getElementById('termsLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert(currentLang === 'marathi' ? '📜 नियम व अटी पेज लवकरच उपलब्ध होईल' : 
+                  currentLang === 'hindi' ? '📜 नियम व शर्तें पेज जल्द ही उपलब्ध होगी' : 
+                  '📜 Terms & Conditions page coming soon');
+        });
+    </script>
+</body>
+</html>

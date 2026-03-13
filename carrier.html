@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - करिअर संधी | Career Opportunities</title>
+    <!-- गूगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- फॉन्ट अवेसम for more icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* प्रीमियम 3D बॅकग्राउंड */
+        .premium-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) blur(5px);
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(102,126,234,0.4) 0%, rgba(118,75,162,0.6) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        /* 3D पार्टिकल्स */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* नेव्हिगेशन बार */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            color: gold;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+        }
+
+        /* भाषा निवडक */
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,215,0,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lang-btn:hover::before {
+            width: 150px;
+            height: 150px;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: gold;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px gold;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: gold;
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px gold;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            color: gold;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: gold;
+            color: #333;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px gold;
+            animation: countPulse 2s infinite;
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* हेडर सेक्शन */
+        .career-header {
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+        }
+
+        .career-header h1 {
+            font-size: 4.5rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold, #ff6b6b, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            animation: titleGlow 3s infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.5)); }
+            50% { filter: drop-shadow(0 0 50px rgba(255,215,0,0.8)); }
+        }
+
+        .career-header p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        /* व्हाय CineBook सेक्शन */
+        .why-section {
+            max-width: 1500px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 3rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-card:hover {
+            transform: translateY(-15px);
+            border-color: gold;
+            box-shadow: 0 30px 50px rgba(255,215,0,0.2);
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .why-card:hover::before {
+            left: 100%;
+        }
+
+        .why-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            color: #333;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: iconFloat 3s infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .why-card h3 {
+            font-size: 1.8rem;
+            color: gold;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .why-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+
+        /* ओपन पोझिशन्स सेक्शन */
+        .positions-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1rem;
+            border: 2px solid rgba(255,215,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255,215,0,0.2);
+            transform: translateY(-3px);
+            border-color: gold;
+        }
+
+        .filter-btn.active {
+            background: gold;
+            color: #333;
+            border-color: white;
+            box-shadow: 0 0 30px gold;
+        }
+
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .position-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .position-card:hover {
+            transform: translateY(-10px);
+            border-color: gold;
+            box-shadow: 0 30px 50px rgba(255,215,0,0.2);
+        }
+
+        .position-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            animation: badgePulse 2s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .position-title {
+            font-size: 1.8rem;
+            color: gold;
+            margin-bottom: 0.5rem;
+            font-family: 'Playfair Display', serif;
+            padding-right: 5rem;
+        }
+
+        .position-location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+        }
+
+        .position-location i {
+            color: gold;
+        }
+
+        .position-type {
+            display: inline-block;
+            background: rgba(255,215,0,0.1);
+            color: gold;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border: 1px solid gold;
+        }
+
+        .position-description {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .position-requirements {
+            margin-bottom: 1.5rem;
+        }
+
+        .requirements-title {
+            color: gold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirements-list {
+            list-style: none;
+            padding-left: 1.5rem;
+        }
+
+        .requirements-list li {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .requirements-list li i {
+            color: gold;
+            font-size: 0.8rem;
+        }
+
+        .position-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .position-salary {
+            color: gold;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.4);
+        }
+
+        /* बेनिफिट्स सेक्शन */
+        .benefits-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 3rem 2rem;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(10px);
+            border-radius: 80px;
+            border: 2px solid rgba(255,215,0,0.2);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            color: #333;
+            border: 3px solid white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: benefitPulse 2s infinite;
+        }
+
+        @keyframes benefitPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .benefit-card h3 {
+            font-size: 1.5rem;
+            color: gold;
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-card p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+
+        /* कंपनी कल्चर सेक्शन */
+        .culture-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .culture-content h2 {
+            font-size: 2.5rem;
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+        }
+
+        .culture-content p {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .culture-list {
+            list-style: none;
+        }
+
+        .culture-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .culture-list li i {
+            color: gold;
+            font-size: 1.2rem;
+        }
+
+        .culture-image {
+            position: relative;
+            border-radius: 40px;
+            overflow: hidden;
+            border: 3px solid gold;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .culture-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .culture-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* अर्ज फॉर्म सेक्शन */
+        .application-section {
+            max-width: 1000px;
+            margin: 5rem auto;
+            padding: 3rem;
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            border: 2px solid rgba(255,215,0,0.2);
+        }
+
+        .application-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+        }
+
+        .application-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: gold;
+            font-size: 1.2rem;
+            z-index: 1;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 60px;
+            font-size: 1rem;
+            color: white;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group textarea {
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            border-radius: 30px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: gold;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            transform: scale(1.02);
+        }
+
+        .file-upload {
+            position: relative;
+            margin-top: 0.5rem;
+        }
+
+        .file-upload input {
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed rgba(255,215,0,0.3);
+            border-radius: 60px;
+            width: 100%;
+            color: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+
+        .file-upload input:hover {
+            border-color: gold;
+        }
+
+        .file-upload i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: gold;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 1.5rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.4);
+        }
+
+        .submit-btn i {
+            font-size: 1.3rem;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(10px);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 1rem;
+            border-radius: 60px;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message i {
+            margin-right: 0.5rem;
+            color: gold;
+        }
+
+        /* ग्रोथ पाथ सेक्शन */
+        .growth-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .growth-timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 3rem auto;
+        }
+
+        .growth-timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, gold, #ff6b6b, #667eea, gold);
+            border-radius: 2px;
+            animation: timelineGlow 3s infinite;
+        }
+
+        @keyframes timelineGlow {
+            0%, 100% { box-shadow: 0 0 10px gold; }
+            50% { box-shadow: 0 0 30px gold; }
+        }
+
+        .growth-item {
+            position: relative;
+            margin-bottom: 2rem;
+            width: 100%;
+        }
+
+        .growth-item:nth-child(odd) {
+            padding-right: calc(50% + 2rem);
+        }
+
+        .growth-item:nth-child(even) {
+            padding-left: calc(50% + 2rem);
+        }
+
+        .growth-content {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 1.5rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+        }
+
+        .growth-content:hover {
+            border-color: gold;
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.2);
+        }
+
+        .growth-year {
+            display: inline-block;
+            background: gold;
+            color: #333;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .growth-title {
+            font-size: 1.3rem;
+            color: gold;
+            margin-bottom: 0.5rem;
+        }
+
+        .growth-text {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.6;
+        }
+
+        .growth-dot {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: gold;
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px gold;
+            z-index: 1;
+        }
+
+        .growth-item:nth-child(odd) .growth-dot {
+            right: -8px;
+        }
+
+        .growth-item:nth-child(even) .growth-dot {
+            left: -8px;
+        }
+
+        /* टेस्टिमोनियल्स सेक्शन */
+        .testimonials-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .employee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .employee-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .employee-card:hover {
+            transform: translateY(-10px);
+            border-color: gold;
+            box-shadow: 0 20px 40px rgba(255,215,0,0.2);
+        }
+
+        .employee-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 4px solid gold;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .employee-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .employee-name {
+            font-size: 1.5rem;
+            color: gold;
+            margin-bottom: 0.3rem;
+        }
+
+        .employee-role {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .employee-quote {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .employee-quote i {
+            color: gold;
+            opacity: 0.5;
+            margin: 0 0.3rem;
+        }
+
+        .employee-join {
+            color: gold;
+            font-size: 0.9rem;
+        }
+
+        /* सीटीए सेक्शन */
+        .cta-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            backdrop-filter: blur(10px);
+            border-radius: 80px;
+            border: 3px solid gold;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.3);
+        }
+
+        /* फूटर */
+        footer {
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+            border-top: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            color: gold;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .footer-section ul li a:hover {
+            color: gold;
+            transform: translateX(10px);
+            text-shadow: 0 0 10px gold;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.4s;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 2px solid gold;
+        }
+
+        .social-links a:hover {
+            color: gold;
+            transform: translateY(-8px) scale(1.1);
+            background: rgba(255,215,0,0.2);
+            box-shadow: 0 0 30px gold;
+        }
+
+        .app-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .app-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid gold;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+
+        .app-btn:hover {
+            background: gold;
+            color: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.4);
+        }
+
+        .app-btn i {
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255,215,0,0.2);
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+        }
+
+        /* रिस्पॉन्सिव्ह डिझाइन */
+        @media (max-width: 1200px) {
+            .career-header h1 {
+                font-size: 3.5rem;
+            }
+            
+            .culture-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .culture-image {
+                order: -1;
+            }
+            
+            .growth-timeline::before {
+                left: 30px;
+            }
+            
+            .growth-item:nth-child(odd),
+            .growth-item:nth-child(even) {
+                padding-left: 70px;
+                padding-right: 0;
+            }
+            
+            .growth-item:nth-child(odd) .growth-dot,
+            .growth-item:nth-child(even) .growth-dot {
+                left: 22px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .career-header h1 {
+                font-size: 2.8rem;
+            }
+
+            .career-header p {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .positions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .language-selector {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .lang-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .career-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .application-section {
+                padding: 2rem;
+            }
+            
+            .employee-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .career-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .career-header p {
+                font-size: 1rem;
+            }
+            
+            .why-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2.5rem;
+            }
+            
+            .position-card {
+                padding: 1.5rem;
+            }
+            
+            .position-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* स्क्रोलबार */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, gold, #ffd700);
+            border-radius: 10px;
+            border: 2px solid rgba(0,0,0,0.3);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ffd700, gold);
+            box-shadow: 0 0 20px gold;
+        }
+
+        /* अॅनिमेशन */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- प्रीमियम 3D बॅकग्राउंड -->
+    <div class="premium-bg">
+        <video class="bg-video" autoplay muted loop>
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=0ca8e1e3b4cac45f1d1e7a3e7e3f3e3e3e3e3e3e&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- पार्टिकल्स कंटेनर -->
+    <div id="particles-js"></div>
+
+    <!-- नेव्हिगेशन बार -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-film"></i> CineBook
+            <span class="live-badge">LIVE</span>
+        </div>
+
+        <!-- भाषा निवडक -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('marathi')" id="langMarathi">🇮🇳 मराठी</button>
+            <button class="lang-btn" onclick="changeLanguage('hindi')" id="langHindi">🇮🇳 हिंदी</button>
+            <button class="lang-btn" onclick="changeLanguage('english')" id="langEnglish">🇬🇧 English</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" id="navHome"><i class="fas fa-home"></i> <span class="nav-text">होम</span></a>
+            <a href="movie.html" id="navMovies"><i class="fas fa-film"></i> <span class="nav-text">चित्रपट</span></a>
+            <a href="offers.html" id="navOffers"><i class="fas fa-tags"></i> <span class="nav-text">ऑफर्स</span></a>
+            <a href="contact.html" id="navContact"><i class="fas fa-phone"></i> <span class="nav-text">संपर्क</span></a>
+            <a href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> <span class="nav-text">आमच्याबद्दल</span></a>
+            <a href="#" class="active" id="navCareer"><i class="fas fa-briefcase"></i> <span class="nav-text">करिअर</span></a>
+            <div class="cart-icon" onclick="viewCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- हेडर सेक्शन -->
+    <div class="career-header">
+        <h1 id="mainTitle">💼 करिअर संधी</h1>
+        <p id="mainSubtitle">आमच्या टीममध्ये सामील व्हा आणि सिनेमाचं जादू जगभर पोहोचवा!</p>
+    </div>
+
+    <!-- व्हाय CineBook सेक्शन -->
+    <div class="why-section">
+        <h2 class="section-title" id="whyTitle">CineBook मध्ये का काम करावे?</h2>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 id="why1Title">वेगाने वाढणारी कंपनी</h3>
+                <p id="why1Text">आम्ही दरवर्षी २००% वेगाने वाढत आहोत. तुम्हाला करिअरच्या नवीन उंचीवर नेण्याची संधी.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 id="why2Title">उत्तम टीम कल्चर</h3>
+                <p id="why2Text">आमची टीम तरुण, उत्साही आणि क्रिएटिव्ह आहे. नवीन कल्पनांना नेहमी प्रोत्साहन.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 id="why3Title">शिकण्याची संधी</h3>
+                <p id="why3Text">नियमित वर्कशॉप्स, ट्रेनिंग आणि मेंटॉरशिपद्वारे तुमची स्किल्स वाढवा.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3 id="why4Title">बेस्ट बेनिफिट्स</h3>
+                <p id="why4Text">आकर्षक पॅकेज, हेल्थ इन्शुरन्स, फ्लेक्सिबल वर्किंग आवर्स आणि बरेच काही.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ओपन पोझिशन्स सेक्शन -->
+    <div class="positions-section">
+        <h2 class="section-title" id="positionsTitle">📋 सध्या उपलब्ध पोझिशन्स</h2>
+        
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterPositions('all')" id="filterAll">सर्व</button>
+            <button class="filter-btn" onclick="filterPositions('tech')" id="filterTech">टेक्निकल</button>
+            <button class="filter-btn" onclick="filterPositions('marketing')" id="filterMarketing">मार्केटिंग</button>
+            <button class="filter-btn" onclick="filterPositions('sales')" id="filterSales">सेल्स</button>
+            <button class="filter-btn" onclick="filterPositions('operations')" id="filterOps">ऑपरेशन्स</button>
+            <button class="filter-btn" onclick="filterPositions('design')" id="filterDesign">डिझाइन</button>
+        </div>
+
+        <div class="positions-grid" id="positionsGrid">
+            <!-- पोझिशन 1 - टेक्निकल -->
+            <div class="position-card" data-category="tech">
+                <span class="position-badge" id="urgent1">तातडीची</span>
+                <h3 class="position-title" id="pos1Title">सीनियर फ्रंटएंड डेव्हलपर</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos1Location">पुणे (हायब्रिड)</span>
+                </div>
+                <span class="position-type" id="pos1Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos1Desc">आमच्या टेक्निकल टीमसाठी एक्सपीरियंस्ड फ्रंटएंड डेव्हलपरची आवश्यकता आहे. React, Next.js आणि मॉडर्न वेब टेक्नॉलॉजीजचा अनुभव हवा.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req1Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req1List">
+                        <li><i class="fas fa-circle"></i> ३-५ वर्षांचा फ्रंटएंड डेव्हलपमेंट अनुभव</li>
+                        <li><i class="fas fa-circle"></i> React, JavaScript, HTML5, CSS3 चे उत्तम ज्ञान</li>
+                        <li><i class="fas fa-circle"></i> रिस्पॉन्सिव्ह डिझाइनचा अनुभव</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos1Salary">₹१२-१८ LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('सीनियर फ्रंटएंड डेव्हलपर')">
+                        <span id="apply1">अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोझिशन 2 - मार्केटिंग -->
+            <div class="position-card" data-category="marketing">
+                <span class="position-badge" id="new2">नवीन</span>
+                <h3 class="position-title" id="pos2Title">डिजिटल मार्केटिंग मॅनेजर</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos2Location">मुंबई (ऑफिस)</span>
+                </div>
+                <span class="position-type" id="pos2Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos2Desc">आमच्या मार्केटिंग टीमचे नेतृत्व करण्यासाठी अनुभवी मॅनेजरची आवश्यकता आहे. डिजिटल कॅम्पेन्स, सोशल मीडिया आणि ब्रँड स्ट्रॅटेजीचा अनुभव हवा.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req2Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req2List">
+                        <li><i class="fas fa-circle"></i> ४-६ वर्षांचा डिजिटल मार्केटिंग अनुभव</li>
+                        <li><i class="fas fa-circle"></i> SEO, SEM, सोशल मीडिया मार्केटिंगचे ज्ञान</li>
+                        <li><i class="fas fa-circle"></i> अ‍ॅनालिटिक्स टूल्सचा अनुभव</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos2Salary">₹१०-१५ LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('डिजिटल मार्केटिंग मॅनेजर')">
+                        <span>अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोझिशन 3 - सेल्स -->
+            <div class="position-card" data-category="sales">
+                <h3 class="position-title" id="pos3Title">बिझनेस डेव्हलपमेंट एक्झिक्युटिव्ह</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos3Location">पुणे / मुंबई</span>
+                </div>
+                <span class="position-type" id="pos3Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos3Desc">नवीन सिनेमा भागीदारी आणि बिझनेस ग्रोथसाठी अनुभवी बीडी एक्झिक्युटिव्हची आवश्यकता.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req3Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req3List">
+                        <li><i class="fas fa-circle"></i> २-४ वर्षांचा सेल्स अनुभव</li>
+                        <li><i class="fas fa-circle"></i> उत्तम कम्युनिकेशन स्किल्स</li>
+                        <li><i class="fas fa-circle"></i> नेगोशिएशन स्किल्स</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos3Salary">₹६-९ LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('बिझनेस डेव्हलपमेंट एक्झिक्युटिव्ह')">
+                        <span>अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोझिशन 4 - ऑपरेशन्स -->
+            <div class="position-card" data-category="operations">
+                <h3 class="position-title" id="pos4Title">कस्टमर सपोर्ट एक्झिक्युटिव्ह</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos4Location">पुणे (वर्क फ्रॉम होम)</span>
+
+                </div>
+                <span class="position-type" id="pos4Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos4Desc">आमच्या ग्राहक सेवा टीमसाठी ग्राहक-केंद्रित एक्झिक्युटिव्हची आवश्यकता आहे. ग्राहकांच्या प्रश्नांची उत्तरे देणे आणि समस्या सोडवणे.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req4Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req4List">
+                        <li><i class="fas fa-circle"></i> १-२ वर्षांचा कस्टमर सपोर्ट अनुभव</li>
+                        <li><i class="fas fa-circle"></i> उत्तम कम्युनिकेशन स्किल्स</li>
+                        <li><i class="fas fa-circle"></i> मराठी, हिंदी, इंग्रजी भाषेचे ज्ञान</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos4Salary">₹३-५ LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('कस्टमर सपोर्ट एक्झिक्युटिव्ह')">
+                        <span>अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोझिशन 5 - टेक्निकल -->
+            <div class="position-card" data-category="tech">
+                <span class="position-badge" id="urgent5">तातडीची</span>
+                <h3 class="position-title" id="pos5Title">बॅकएंड डेव्हलपर (Python)</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos5Location">पुणे (हायब्रिड)</span>
+                </div>
+                <span class="position-type" id="pos5Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos5Desc">आमच्या बॅकएंड टीमसाठी Python आणि Django चा अनुभव असलेल्या डेव्हलपरची आवश्यकता.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req5Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req5List">
+                        <li><i class="fas fa-circle"></i> २-४ वर्षांचा Python/Django अनुभव</li>
+                        <li><i class="fas fa-circle"></i> REST API डिझाइनचे ज्ञान</li>
+                        <li><i class="fas fa-circle"></i> PostgreSQL/MySQL चा अनुभव</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos5Salary">₹८-१२ LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('बॅकएंड डेव्हलपर')">
+                        <span>अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- पोझिशन 6 - डिझाइन -->
+            <div class="position-card" data-category="design">
+                <span class="position-badge" id="new6">नवीन</span>
+                <h3 class="position-title" id="pos6Title">UI/UX डिझाइनर</h3>
+                <div class="position-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="pos6Location">मुंबई (ऑफिस)</span>
+                </div>
+                <span class="position-type" id="pos6Type">पूर्ण-वेळ</span>
+                <p class="position-description" id="pos6Desc">आमच्या प्रॉडक्ट टीमसाठी क्रिएटिव्ह UI/UX डिझाइनरची आवश्यकता आहे. यूजर एक्सपीरियन्स सुधारण्यासाठी नवीन डिझाइन तयार करणे.</p>
+                <div class="position-requirements">
+                    <h4 class="requirements-title"><i class="fas fa-check-circle"></i> <span id="req6Title">आवश्यकता:</span></h4>
+                    <ul class="requirements-list" id="req6List">
+                        <li><i class="fas fa-circle"></i> २-४ वर्षांचा UI/UX डिझाइन अनुभव</li>
+                        <li><i class="fas fa-circle"></i> Figma, Adobe XD चे ज्ञान</li>
+                        <li><i class="fas fa-circle"></i> पोर्टफोलिओ आवश्यक</li>
+                    </ul>
+                </div>
+                <div class="position-footer">
+                    <span class="position-salary" id="pos6Salary">₹७-१० LPA</span>
+                    <button class="apply-btn" onclick="openApplyForm('UI/UX डिझाइनर')">
+                        <span>अर्ज करा</span> <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- बेनिफिट्स सेक्शन -->
+    <div class="benefits-section">
+        <h2 class="section-title" id="benefitsTitle">🎁 आमच्या कर्मचाऱ्यांसाठी विशेष सुविधा</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3 id="benefit1Title">हेल्थ इन्शुरन्स</h3>
+                <p id="benefit1Text">कर्मचारी आणि त्यांच्या कुटुंबासाठी ५ लाख रुपयांचे हेल्थ इन्शुरन्स कव्हर.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-umbrella-beach"></i>
+                </div>
+                <h3 id="benefit2Title">पेड लीव्ह</h3>
+                <p id="benefit2Text">वर्षाला २४ दिवस सशुल्क रजा, १२ दिवस सार्वजनिक सुट्ट्या.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-laptop-house"></i>
+                </div>
+                <h3 id="benefit3Title">वर्क फ्रॉम होम</h3>
+                <p id="benefit3Text">हायब्रिड वर्किंग मॉडेल - आठवड्यातून ३ दिवस ऑफिस, २ दिवस वर्क फ्रॉम होम.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3 id="benefit4Title">स्टॉक ऑप्शन्स</h3>
+                <p id="benefit4Text">सर्व कर्मचाऱ्यांना कंपनीचे स्टॉक ऑप्शन्स ESOP दिले जातात.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 id="benefit5Title">लर्निंग अलाउन्स</h3>
+                <p id="benefit5Text">दरवर्षी २५,००० रुपयांचे कोर्सेस आणि वर्कशॉप्ससाठी अलाउन्स.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3 id="benefit6Title">फ्री सिनेमा तिकीटे</h3>
+                <p id="benefit6Text">दर महिन्याला ४ फ्री सिनेमा तिकीटे संपूर्ण कुटुंबासाठी.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- कंपनी कल्चर सेक्शन -->
+    <div class="culture-section">
+        <div class="culture-grid">
+            <div class="culture-content">
+                <h2 id="cultureTitle">✨ आमचे काम करण्याचे वातावरण</h2>
+                <p id="cultureText">CineBook मध्ये आम्ही एक ओपन, इन्क्लुझिव्ह आणि फन वातावरण तयार केले आहे जिथे प्रत्येकाला आपल्या कल्पना मोकळेपणाने मांडता येतात. आम्ही नवीन तंत्रज्ञान आणि क्रिएटिव्हिटीला प्रोत्साहन देतो.</p>
+                <ul class="culture-list">
+                    <li><i class="fas fa-check-circle"></i> <span id="culture1">ओपन डोअर पॉलिसी - कधीही कोणाशीही बोला</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="culture2">वीकली टीम आउटिंग्ज आणि फन फ्रायडेज</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="culture3">फ्रेश फ्रूट्स, स्नॅक्स आणि अनलिमिटेड कॉफी</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="culture4">गेमिंग झोन आणि लायब्ररी</span></li>
+                </ul>
+            </div>
+            <div class="culture-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600&q=80" alt="Office Culture">
+            </div>
+        </div>
+    </div>
+
+    <!-- ग्रोथ पाथ सेक्शन -->
+    <div class="growth-section">
+        <h2 class="section-title" id="growthTitle">📈 करिअर ग्रोथ पाथ</h2>
+        <div class="growth-timeline">
+            <div class="growth-item">
+                <div class="growth-content">
+                    <span class="growth-year" id="growthYear1">वर्ष १-२</span>
+                    <h3 class="growth-title" id="growthTitle1">ज्युनियर एक्झिक्युटिव्ह / ट्रेनी</h3>
+                    <p class="growth-text" id="growthText1">नवीन कौशल्ये शिका, टीममध्ये सामील व्हा, मेंटॉरशिप मिळवा.</p>
+                </div>
+                <div class="growth-dot"></div>
+            </div>
+            <div class="growth-item">
+                <div class="growth-content">
+                    <span class="growth-year" id="growthYear2">वर्ष २-४</span>
+                    <h3 class="growth-title" id="growthTitle2">एक्झिक्युटिव्ह / सीनियर एक्झिक्युटिव्ह</h3>
+                    <p class="growth-text" id="growthText2">प्रोजेक्ट्सची जबाबदारी, नवीन टीम मेंबर्सना मेंटॉरिंग.</p>
+                </div>
+                <div class="growth-dot"></div>
+            </div>
+            <div class="growth-item">
+                <div class="growth-content">
+                    <span class="growth-year" id="growthYear3">वर्ष ४-६</span>
+                    <h3 class="growth-title" id="growthTitle3">असोसिएट मॅनेजर / मॅनेजर</h3>
+                    <p class="growth-text" id="growthText3">टीम लीड करा, स्ट्रॅटेजिक प्रोजेक्ट्सची जबाबदारी.</p>
+                </div>
+                <div class="growth-dot"></div>
+            </div>
+            <div class="growth-item">
+                <div class="growth-content">
+                    <span class="growth-year" id="growthYear4">वर्ष ६-८+</span>
+                    <h3 class="growth-title" id="growthTitle4">सीनियर मॅनेजर / डायरेक्टर</h3>
+                    <p class="growth-text" id="growthText4">डिपार्टमेंट लीड करा, कंपनीच्या दिशा ठरवण्यात सहभाग.</p>
+                </div>
+                <div class="growth-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- एम्प्लॉयी टेस्टिमोनियल्स -->
+    <div class="testimonials-section">
+        <h2 class="section-title" id="employeeTitle">🗣️ आमच्या टीम मेंबर्सची मते</h2>
+        <div class="employee-grid">
+            <div class="employee-card">
+                <div class="employee-image">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Rajesh">
+                </div>
+                <h3 class="employee-name" id="emp1Name">राजेश पाटील</h3>
+                <p class="employee-role" id="emp1Role">सीनियर डेव्हलपर (३ वर्षे)</p>
+                <p class="employee-quote"><i class="fas fa-quote-left"></i> <span id="emp1Quote">CineBook मध्ये काम करताना मला खूप काही शिकायला मिळाले. टीम खूप सपोर्टिव्ह आहे आणि नवीन टेक्नॉलॉजी शिकण्याची भरपूर संधी मिळते.</span> <i class="fas fa-quote-right"></i></p>
+                <p class="employee-join" id="emp1Join">२०२१ मध्ये जॉइन केले</p>
+            </div>
+            <div class="employee-card">
+                <div class="employee-image">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Priya">
+                </div>
+                <h3 class="employee-name" id="emp2Name">प्रिया देशमुख</h3>
+                <p class="employee-role" id="emp2Role">मार्केटिंग मॅनेजर (२ वर्षे)</p>
+                <p class="employee-quote"><i class="fas fa-quote-left"></i> <span id="emp2Quote">इथे क्रिएटिव्हिटीला खूप प्रोत्साहन मिळते. तुमच्या आयडियाज नेहमी ऐकले जातात आणि अ‍ॅप्लाय करण्याची संधी मिळते. वर्क-लाइफ बॅलन्स सुद्धा उत्तम आहे.</span> <i class="fas fa-quote-right"></i></p>
+                <p class="employee-join" id="emp2Join">२०२२ मध्ये जॉइन केले</p>
+            </div>
+            <div class="employee-card">
+                <div class="employee-image">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200&q=80" alt="Amit">
+                </div>
+                <h3 class="employee-name" id="emp3Name">अमित जोशी</h3>
+                <p class="employee-role" id="emp3Role">बिझनेस डेव्हलपमेंट (१.५ वर्षे)</p>
+                <p class="employee-quote"><i class="fas fa-quote-left"></i> <span id="emp3Quote">फ्रेशर असताना जॉइन केले, पण टीमने खूप सपोर्ट केला. आज मी स्वतंत्रपणे क्लायंट हँडल करतो. ग्रोथच्या भरपूर संधी आहेत.</span> <i class="fas fa-quote-right"></i></p>
+                <p class="employee-join" id="emp3Join">२०२३ मध्ये जॉइन केले</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- अर्ज फॉर्म सेक्शन -->
+    <div class="application-section" id="applicationSection">
+        <h2 id="formTitle">📝 आत्ताच अर्ज करा</h2>
+        <form class="application-form" id="applicationForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="firstName" placeholder="नाव" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="lastName" placeholder="आडनाव" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="ईमेल" required>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="phone" placeholder="मोबाईल नंबर" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <i class="fas fa-briefcase"></i>
+                    <select id="position" required>
+                        <option value="" disabled selected>पोझिशन निवडा</option>
+                        <option value="senior-frontend">सीनियर फ्रंटएंड डेव्हलपर</option>
+                        <option value="digital-marketing">डिजिटल मार्केटिंग मॅनेजर</option>
+                        <option value="business-dev">बिझनेस डेव्हलपमेंट एक्झिक्युटिव्ह</option>
+                        <option value="customer-support">कस्टमर सपोर्ट एक्झिक्युटिव्ह</option>
+                        <option value="backend-dev">बॅकएंड डेव्हलपर</option>
+                        <option value="ui-ux">UI/UX डिझाइनर</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <select id="location" required>
+                        <option value="" disabled selected>शहर निवडा</option>
+                        <option value="pune">पुणे</option>
+                        <option value="mumbai">मुंबई</option>
+                        <option value="nagpur">नागपूर</option>
+                        <option value="remote">वर्क फ्रॉम होम</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <i class="fas fa-comment"></i>
+                <textarea id="message" rows="4" placeholder="तुमच्याबद्दल थोडक्यात माहिती (शिक्षण, अनुभव, कौशल्ये)" required></textarea>
+            </div>
+
+            <div class="form-group file-upload">
+                <i class="fas fa-file-pdf"></i>
+                <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span>अर्ज पाठवा</span>
+                <i class="fas fa-paper-plane"></i>
+            </button>
+
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i> <span id="successText">तुमचा अर्ज यशस्वीरीत्या पाठवला गेला! आम्ही लवकरच तुमच्याशी संपर्क साधू.</span>
+            </div>
+        </form>
+    </div>
+
+    <!-- सीटीए सेक्शन -->
+    <div class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title" id="ctaTitle">तयार आहात करिअरची सुरुवात करायला?</h2>
+            <p class="cta-text" id="ctaText">आमच्यासोबत करिअरच्या नवीन उंचीवर पोहोचा. आत्ताच अर्ज करा किंवा आम्हाला संपर्क करा.</p>
+            <button class="cta-btn" onclick="document.getElementById('applicationSection').scrollIntoView({behavior: 'smooth'})" id="ctaBtn">आता अर्ज करा</button>
+        </div>
+    </div>
+
+    <!-- फूटर -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> <span id="footerAbout">आमच्याबद्दल</span></h3>
+                <p id="footerAboutText">CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> <span id="footerQuickLinks">जलद दुवे</span></h3>
+                <ul>
+                    <li><a href="index.html" id="linkHome"><i class="fas fa-chevron-right"></i> <span>होम</span></a></li>
+                    <li><a href="movie.html" id="linkMovies"><i class="fas fa-chevron-right"></i> <span>चित्रपट</span></a></li>
+                    <li><a href="offers.html" id="linkOffers"><i class="fas fa-chevron-right"></i> <span>ऑफर्स</span></a></li>
+                    <li><a href="contact.html" id="linkContact"><i class="fas fa-chevron-right"></i> <span>संपर्क</span></a></li>
+                    <li><a href="about.html" id="linkAbout"><i class="fas fa-chevron-right"></i> <span>आमच्याबद्दल</span></a></li>
+                    <li><a href="#" id="linkCareer"><i class="fas fa-chevron-right"></i> <span>करिअर</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-headset"></i> <span id="footerSupport">मदत</span></h3>
+                <ul>
+                    <li><a href="#" id="faqLink"><i class="fas fa-chevron-right"></i> <span>FAQ</span></a></li>
+                    <li><a href="#" id="supportLink"><i class="fas fa-chevron-right"></i> <span>ग्राहक सेवा</span></a></li>
+                    <li><a href="#" id="feedbackLink"><i class="fas fa-chevron-right"></i> <span>अभिप्राय</span></a></li>
+                    <li><a href="#" id="reportLink"><i class="fas fa-chevron-right"></i> <span>समस्या नोंदवा</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-download"></i> <span id="footerDownload">डाउनलोड अ‍ॅप</span></h3>
+                <p id="appText">गूगल प्ले स्टोअर आणि अ‍ॅप स्टोअरवर उपलब्ध</p>
+                <div class="app-buttons">
+                    <button class="app-btn" onclick="window.open('https://play.google.com')">
+                        <i class="fab fa-google-play"></i> <span id="googlePlay">गूगल प्ले</span>
+                    </button>
+                    <button class="app-btn" onclick="window.open('https://apple.com')">
+                        <i class="fab fa-apple"></i> <span id="appStore">अ‍ॅप स्टोअर</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright" id="copyright">
+            © २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत | <i class="fas fa-heart" style="color: gold;"></i> ने बनवले
+        </div>
+    </footer>
+
+    <!-- पार्टिकल्स जेएस -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // पार्टिकल्स इनिशियलाइज
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffd700' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffd700', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        // भाषा डेटा
+        const languageData = {
+            marathi: {
+                home: "होम",
+                movies: "चित्रपट",
+                offers: "ऑफर्स",
+                contact: "संपर्क",
+                about: "आमच्याबद्दल",
+                career: "करिअर",
+                mainTitle: "💼 करिअर संधी",
+                mainSubtitle: "आमच्या टीममध्ये सामील व्हा आणि सिनेमाचं जादू जगभर पोहोचवा!",
+                
+                whyTitle: "CineBook मध्ये का काम करावे?",
+                why1Title: "वेगाने वाढणारी कंपनी",
+                why1Text: "आम्ही दरवर्षी २००% वेगाने वाढत आहोत. तुम्हाला करिअरच्या नवीन उंचीवर नेण्याची संधी.",
+                why2Title: "उत्तम टीम कल्चर",
+                why2Text: "आमची टीम तरुण, उत्साही आणि क्रिएटिव्ह आहे. नवीन कल्पनांना नेहमी प्रोत्साहन.",
+                why3Title: "शिकण्याची संधी",
+                why3Text: "नियमित वर्कशॉप्स, ट्रेनिंग आणि मेंटॉरशिपद्वारे तुमची स्किल्स वाढवा.",
+                why4Title: "बेस्ट बेनिफिट्स",
+                why4Text: "आकर्षक पॅकेज, हेल्थ इन्शुरन्स, फ्लेक्सिबल वर्किंग आवर्स आणि बरेच काही.",
+                
+                positionsTitle: "📋 सध्या उपलब्ध पोझिशन्स",
+                filterAll: "सर्व",
+                filterTech: "टेक्निकल",
+                filterMarketing: "मार्केटिंग",
+                filterSales: "सेल्स",
+                filterOps: "ऑपरेशन्स",
+                filterDesign: "डिझाइन",
+                
+                urgent1: "तातडीची",
+                pos1Title: "सीनियर फ्रंटएंड डेव्हलपर",
+                pos1Location: "पुणे (हायब्रिड)",
+                pos1Type: "पूर्ण-वेळ",
+                pos1Desc: "आमच्या टेक्निकल टीमसाठी एक्सपीरियंस्ड फ्रंटएंड डेव्हलपरची आवश्यकता आहे. React, Next.js आणि मॉडर्न वेब टेक्नॉलॉजीजचा अनुभव हवा.",
+                req1Title: "आवश्यकता:",
+                req1List1: "३-५ वर्षांचा फ्रंटएंड डेव्हलपमेंट अनुभव",
+                req1List2: "React, JavaScript, HTML5, CSS3 चे उत्तम ज्ञान",
+                req1List3: "रिस्पॉन्सिव्ह डिझाइनचा अनुभव",
+                pos1Salary: "₹१२-१८ LPA",
+                
+                new2: "नवीन",
+                pos2Title: "डिजिटल मार्केटिंग मॅनेजर",
+                pos2Location: "मुंबई (ऑफिस)",
+                pos2Type: "पूर्ण-वेळ",
+                pos2Desc: "आमच्या मार्केटिंग टीमचे नेतृत्व करण्यासाठी अनुभवी मॅनेजरची आवश्यकता आहे. डिजिटल कॅम्पेन्स, सोशल मीडिया आणि ब्रँड स्ट्रॅटेजीचा अनुभव हवा.",
+                req2Title: "आवश्यकता:",
+                req2List1: "४-६ वर्षांचा डिजिटल मार्केटिंग अनुभव",
+                req2List2: "SEO, SEM, सोशल मीडिया मार्केटिंगचे ज्ञान",
+                req2List3: "अॅनालिटिक्स टूल्सचा अनुभव",
+                pos2Salary: "₹१०-१५ LPA",
+                
+                pos3Title: "बिझनेस डेव्हलपमेंट एक्झिक्युटिव्ह",
+                pos3Location: "पुणे / मुंबई",
+                pos3Type: "पूर्ण-वेळ",
+                pos3Desc: "नवीन सिनेमा भागीदारी आणि बिझनेस ग्रोथसाठी अनुभवी बीडी एक्झिक्युटिव्हची आवश्यकता.",
+                req3Title: "आवश्यकता:",
+                req3List1: "२-४ वर्षांचा सेल्स अनुभव",
+                req3List2: "उत्तम कम्युनिकेशन स्किल्स",
+                req3List3: "नेगोशिएशन स्किल्स",
+                pos3Salary: "₹६-९ LPA",
+                
+                pos4Title: "कस्टमर सपोर्ट एक्झिक्युटिव्ह",
+                pos4Location: "पुणे (वर्क फ्रॉम होम)",
+                pos4Type: "पूर्ण-वेळ",
+                pos4Desc: "आमच्या ग्राहक सेवा टीमसाठी ग्राहक-केंद्रित एक्झिक्युटिव्हची आवश्यकता आहे. ग्राहकांच्या प्रश्नांची उत्तरे देणे आणि समस्या सोडवणे.",
+                req4Title: "आवश्यकता:",
+                req4List1: "१-२ वर्षांचा कस्टमर सपोर्ट अनुभव",
+                req4List2: "उत्तम कम्युनिकेशन स्किल्स",
+                req4List3: "मराठी, हिंदी, इंग्रजी भाषेचे ज्ञान",
+                pos4Salary: "₹३-५ LPA",
+                
+                urgent5: "तातडीची",
+                pos5Title: "बॅकएंड डेव्हलपर (Python)",
+                pos5Location: "पुणे (हायब्रिड)",
+                pos5Type: "पूर्ण-वेळ",
+                pos5Desc: "आमच्या बॅकएंड टीमसाठी Python आणि Django चा अनुभव असलेल्या डेव्हलपरची आवश्यकता.",
+                req5Title: "आवश्यकता:",
+                req5List1: "२-४ वर्षांचा Python/Django अनुभव",
+                req5List2: "REST API डिझाइनचे ज्ञान",
+                req5List3: "PostgreSQL/MySQL चा अनुभव",
+                pos5Salary: "₹८-१२ LPA",
+                
+                new6: "नवीन",
+                pos6Title: "UI/UX डिझाइनर",
+                pos6Location: "मुंबई (ऑफिस)",
+                pos6Type: "पूर्ण-वेळ",
+                pos6Desc: "आमच्या प्रॉडक्ट टीमसाठी क्रिएटिव्ह UI/UX डिझाइनरची आवश्यकता आहे. यूजर एक्सपीरियन्स सुधारण्यासाठी नवीन डिझाइन तयार करणे.",
+                req6Title: "आवश्यकता:",
+                req6List1: "२-४ वर्षांचा UI/UX डिझाइन अनुभव",
+                req6List2: "Figma, Adobe XD चे ज्ञान",
+                req6List3: "पोर्टफोलिओ आवश्यक",
+                pos6Salary: "₹७-१० LPA",
+                
+                benefitsTitle: "🎁 आमच्या कर्मचाऱ्यांसाठी विशेष सुविधा",
+                benefit1Title: "हेल्थ इन्शुरन्स",
+                benefit1Text: "कर्मचारी आणि त्यांच्या कुटुंबासाठी ५ लाख रुपयांचे हेल्थ इन्शुरन्स कव्हर.",
+                benefit2Title: "पेड लीव्ह",
+                benefit2Text: "वर्षाला २४ दिवस सशुल्क रजा, १२ दिवस सार्वजनिक सुट्ट्या.",
+                benefit3Title: "वर्क फ्रॉम होम",
+                benefit3Text: "हायब्रिड वर्किंग मॉडेल - आठवड्यातून ३ दिवस ऑफिस, २ दिवस वर्क फ्रॉम होम.",
+                benefit4Title: "स्टॉक ऑप्शन्स",
+                benefit4Text: "सर्व कर्मचाऱ्यांना कंपनीचे स्टॉक ऑप्शन्स ESOP दिले जातात.",
+                benefit5Title: "लर्निंग अलाउन्स",
+                benefit5Text: "दरवर्षी २५,००० रुपयांचे कोर्सेस आणि वर्कशॉप्ससाठी अलाउन्स.",
+                benefit6Title: "फ्री सिनेमा तिकीटे",
+                benefit6Text: "दर महिन्याला ४ फ्री सिनेमा तिकीटे संपूर्ण कुटुंबासाठी.",
+                
+                cultureTitle: "✨ आमचे काम करण्याचे वातावरण",
+                cultureText: "CineBook मध्ये आम्ही एक ओपन, इन्क्लुझिव्ह आणि फन वातावरण तयार केले आहे जिथे प्रत्येकाला आपल्या कल्पना मोकळेपणाने मांडता येतात. आम्ही नवीन तंत्रज्ञान आणि क्रिएटिव्हिटीला प्रोत्साहन देतो.",
+                culture1: "ओपन डोअर पॉलिसी - कधीही कोणाशीही बोला",
+                culture2: "वीकली टीम आउटिंग्ज आणि फन फ्रायडेज",
+                culture3: "फ्रेश फ्रूट्स, स्नॅक्स आणि अनलिमिटेड कॉफी",
+                culture4: "गेमिंग झोन आणि लायब्ररी",
+                
+                growthTitle: "📈 करिअर ग्रोथ पाथ",
+                growthYear1: "वर्ष १-२",
+                growthTitle1: "ज्युनियर एक्झिक्युटिव्ह / ट्रेनी",
+                growthText1: "नवीन कौशल्ये शिका, टीममध्ये सामील व्हा, मेंटॉरशिप मिळवा.",
+                growthYear2: "वर्ष २-४",
+                growthTitle2: "एक्झिक्युटिव्ह / सीनियर एक्झिक्युटिव्ह",
+                growthText2: "प्रोजेक्ट्सची जबाबदारी, नवीन टीम मेंबर्सना मेंटॉरिंग.",
+                growthYear3: "वर्ष ४-६",
+                growthTitle3: "असोसिएट मॅनेजर / मॅनेजर",
+                growthText3: "टीम लीड करा, स्ट्रॅटेजिक प्रोजेक्ट्सची जबाबदारी.",
+                growthYear4: "वर्ष ६-८+",
+                growthTitle4: "सीनियर मॅनेजर / डायरेक्टर",
+                growthText4: "डिपार्टमेंट लीड करा, कंपनीच्या दिशा ठरवण्यात सहभाग.",
+                
+                employeeTitle: "🗣️ आमच्या टीम मेंबर्सची मते",
+                emp1Name: "राजेश पाटील",
+                emp1Role: "सीनियर डेव्हलपर (३ वर्षे)",
+                emp1Quote: "CineBook मध्ये काम करताना मला खूप काही शिकायला मिळाले. टीम खूप सपोर्टिव्ह आहे आणि नवीन टेक्नॉलॉजी शिकण्याची भरपूर संधी मिळते.",
+                emp1Join: "२०२१ मध्ये जॉइन केले",
+                emp2Name: "प्रिया देशमुख",
+                emp2Role: "मार्केटिंग मॅनेजर (२ वर्षे)",
+                emp2Quote: "इथे क्रिएटिव्हिटीला खूप प्रोत्साहन मिळते. तुमच्या आयडियाज नेहमी ऐकले जातात आणि अ‍ॅप्लाय करण्याची संधी मिळते. वर्क-लाइफ बॅलन्स सुद्धा उत्तम आहे.",
+                emp2Join: "२०२२ मध्ये जॉइन केले",
+                emp3Name: "अमित जोशी",
+                emp3Role: "बिझनेस डेव्हलपमेंट (१.५ वर्षे)",
+                emp3Quote: "फ्रेशर असताना जॉइन केले, पण टीमने खूप सपोर्ट केला. आज मी स्वतंत्रपणे क्लायंट हँडल करतो. ग्रोथच्या भरपूर संधी आहेत.",
+                emp3Join: "२०२३ मध्ये जॉइन केले",
+                
+                formTitle: "📝 आत्ताच अर्ज करा",
+                firstName: "नाव",
+                lastName: "आडनाव",
+                email: "ईमेल",
+                phone: "मोबाईल नंबर",
+                positionSelect: "पोझिशन निवडा",
+                locationSelect: "शहर निवडा",
+                messagePlaceholder: "तुमच्याबद्दल थोडक्यात माहिती (शिक्षण, अनुभव, कौशल्ये)",
+                submitBtn: "अर्ज पाठवा",
+                successText: "तुमचा अर्ज यशस्वीरीत्या पाठवला गेला! आम्ही लवकरच तुमच्याशी संपर्क साधू.",
+                
+                ctaTitle: "तयार आहात करिअरची सुरुवात करायला?",
+                ctaText: "आमच्यासोबत करिअरच्या नवीन उंचीवर पोहोचा. आत्ताच अर्ज करा किंवा आम्हाला संपर्क करा.",
+                ctaBtn: "आता अर्ज करा",
+                
+                footerAbout: "आमच्याबद्दल",
+                footerAboutText: "CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.",
+                footerQuickLinks: "जलद दुवे",
+                footerSupport: "मदत",
+                footerDownload: "डाउनलोड अ‍ॅप",
+                appText: "गूगल प्ले स्टोअर आणि अ‍ॅप स्टोअरवर उपलब्ध",
+                googlePlay: "गूगल प्ले",
+                appStore: "अ‍ॅप स्टोअर",
+                copyright: "© २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत | ❤️ ने बनवले",
+                linkHome: "होम",
+                linkMovies: "चित्रपट",
+                linkOffers: "ऑफर्स",
+                linkContact: "संपर्क",
+                linkAbout: "आमच्याबद्दल",
+                linkCareer: "करिअर",
+                faq: "FAQ",
+                support: "ग्राहक सेवा",
+                feedback: "अभिप्राय",
+                report: "समस्या नोंदवा"
+            },
+            hindi: {
+                home: "होम",
+                movies: "फिल्में",
+                offers: "ऑफर्स",
+                contact: "संपर्क",
+                about: "हमारे बारे में",
+                career: "करियर",
+                mainTitle: "💼 करियर अवसर",
+                mainSubtitle: "हमारी टीम में शामिल हों और सिनेमा का जादू दुनिया भर में फैलाएं!",
+                
+                whyTitle: "CineBook में क्यों काम करें?",
+                why1Title: "तेजी से बढ़ती कंपनी",
+                why1Text: "हम हर साल २००% की रफ्तार से बढ़ रहे हैं। आपको करियर की नई ऊंचाइयों पर ले जाने का अवसर।",
+                why2Title: "बेहतरीन टीम कल्चर",
+                why2Text: "हमारी टीम युवा, उत्साही और क्रिएटिव है। नए विचारों को हमेशा प्रोत्साहन मिलता है।",
+                why3Title: "सीखने के अवसर",
+                why3Text: "नियमित वर्कशॉप्स, ट्रेनिंग और मेंटॉरशिप से अपनी स्किल्स बढ़ाएं।",
+                why4Title: "बेहतरीन सुविधाएं",
+                why4Text: "आकर्षक पैकेज, हेल्थ इंश्योरेंस, फ्लेक्सिबल वर्किंग आवर्स और बहुत कुछ।",
+                
+                positionsTitle: "📋 वर्तमान रिक्तियां",
+                filterAll: "सभी",
+                filterTech: "टेक्निकल",
+                filterMarketing: "मार्केटिंग",
+                filterSales: "सेल्स",
+                filterOps: "ऑपरेशन्स",
+                filterDesign: "डिजाइन",
+                
+                urgent1: "तत्काल",
+                pos1Title: "सीनियर फ्रंटएंड डेवलपर",
+                pos1Location: "पुणे (हाइब्रिड)",
+                pos1Type: "पूर्णकालिक",
+                pos1Desc: "हमारी टेक्निकल टीम के लिए अनुभवी फ्रंटएंड डेवलपर की आवश्यकता है। React, Next.js और मॉडर्न वेब टेक्नोलॉजीज का अनुभव होना चाहिए।",
+                req1Title: "आवश्यकताएं:",
+                req1List1: "३-५ साल का फ्रंटएंड डेवलपमेंट अनुभव",
+                req1List2: "React, JavaScript, HTML5, CSS3 का अच्छा ज्ञान",
+                req1List3: "रिस्पॉन्सिव डिजाइन का अनुभव",
+                pos1Salary: "₹१२-१८ LPA",
+                
+                new2: "नया",
+                pos2Title: "डिजिटल मार्केटिंग मैनेजर",
+                pos2Location: "मुंबई (ऑफिस)",
+                pos2Type: "पूर्णकालिक",
+                pos2Desc: "हमारी मार्केटिंग टीम का नेतृत्व करने के लिए अनुभवी मैनेजर की आवश्यकता है। डिजिटल कैंपेन, सोशल मीडिया और ब्रांड स्ट्रेटेजी का अनुभव होना चाहिए।",
+                req2Title: "आवश्यकताएं:",
+                req2List1: "४-६ साल का डिजिटल मार्केटिंग अनुभव",
+                req2List2: "SEO, SEM, सोशल मीडिया मार्केटिंग का ज्ञान",
+                req2List3: "एनालिटिक्स टूल्स का अनुभव",
+                pos2Salary: "₹१०-१५ LPA",
+                
+                pos3Title: "बिजनेस डेवलपमेंट एक्जीक्यूटिव",
+                pos3Location: "पुणे / मुंबई",
+                pos3Type: "पूर्णकालिक",
+                pos3Desc: "नए सिनेमा पार्टनरशिप और बिजनेस ग्रोथ के लिए अनुभवी बीडी एक्जीक्यूटिव की आवश्यकता।",
+                req3Title: "आवश्यकताएं:",
+                req3List1: "२-४ साल का सेल्स अनुभव",
+                req3List2: "उत्कृष्ट कम्युनिकेशन स्किल्स",
+                req3List3: "नेगोशिएशन स्किल्स",
+                pos3Salary: "₹६-९ LPA",
+                
+                pos4Title: "कस्टमर सपोर्ट एक्जीक्यूटिव",
+                pos4Location: "पुणे (वर्क फ्रॉम होम)",
+                pos4Type: "पूर्णकालिक",
+                pos4Desc: "हमारी कस्टमर सर्विस टीम के लिए ग्राहक-केंद्रित एक्जीक्यूटिव की आवश्यकता है। ग्राहकों के सवालों के जवाब देना और समस्याएं हल करना।",
+                req4Title: "आवश्यकताएं:",
+                req4List1: "१-२ साल का कस्टमर सपोर्ट अनुभव",
+                req4List2: "उत्कृष्ट कम्युनिकेशन स्किल्स",
+                req4List3: "मराठी, हिंदी, अंग्रेजी भाषा का ज्ञान",
+                pos4Salary: "₹३-५ LPA",
+                
+                urgent5: "तत्काल",
+                pos5Title: "बैकएंड डेवलपर (Python)",
+                pos5Location: "पुणे (हाइब्रिड)",
+                pos5Type: "पूर्णकालिक",
+                pos5Desc: "हमारी बैकएंड टीम के लिए Python और Django का अनुभव रखने वाले डेवलपर की आवश्यकता।",
+                req5Title: "आवश्यकताएं:",
+                req5List1: "२-४ साल का Python/Django अनुभव",
+                req5List2: "REST API डिजाइन का ज्ञान",
+                req5List3: "PostgreSQL/MySQL का अनुभव",
+                pos5Salary: "₹८-१२ LPA",
+                
+                new6: "नया",
+                pos6Title: "UI/UX डिजाइनर",
+                pos6Location: "मुंबई (ऑफिस)",
+                pos6Type: "पूर्णकालिक",
+                pos6Desc: "हमारी प्रोडक्ट टीम के लिए क्रिएटिव UI/UX डिजाइनर की आवश्यकता है। यूजर एक्सपीरियंस सुधारने के लिए नए डिजाइन बनाना।",
+                req6Title: "आवश्यकताएं:",
+                req6List1: "२-४ साल का UI/UX डिजाइन अनुभव",
+                req6List2: "Figma, Adobe XD का ज्ञान",
+                req6List3: "पोर्टफोलियो आवश्यक",
+                pos6Salary: "₹७-१० LPA",
+                
+                benefitsTitle: "🎁 हमारे कर्मचारियों के लिए विशेष सुविधाएं",
+                benefit1Title: "हेल्थ इंश्योरेंस",
+                benefit1Text: "कर्मचारी और उनके परिवार के लिए ५ लाख रुपये का हेल्थ इंश्योरेंस कवर।",
+                benefit2Title: "पेड लीव",
+                benefit2Text: "साल में २४ दिन सशुल्क छुट्टी, १२ दिन सार्वजनिक छुट्टियां।",
+                benefit3Title: "वर्क फ्रॉम होम",
+                benefit3Text: "हाइब्रिड वर्किंग मॉडल - हफ्ते में ३ दिन ऑफिस, २ दिन वर्क फ्रॉम होम।",
+                benefit4Title: "स्टॉक ऑप्शन्स",
+                benefit4Text: "सभी कर्मचारियों को कंपनी के स्टॉक ऑप्शन ESOP दिए जाते हैं।",
+                benefit5Title: "लर्निंग अलाउंस",
+                benefit5Text: "हर साल २५,००० रुपये का कोर्सेस और वर्कशॉप्स के लिए अलाउंस।",
+                benefit6Title: "फ्री सिनेमा टिकट",
+                benefit6Text: "हर महीने ४ फ्री सिनेमा टिकट पूरे परिवार के लिए।",
+                
+                cultureTitle: "✨ हमारा काम करने का माहौल",
+                cultureText: "CineBook में हम एक ओपन, इन्क्लूसिव और फन माहौल बनाया है जहां हर कोई अपने विचार खुलकर रख सकता है। हम नई तकनीक और क्रिएटिविटी को प्रोत्साहन देते हैं।",
+                culture1: "ओपन डोर पॉलिसी - कभी भी किसी से भी बात करें",
+                culture2: "वीकली टीम आउटिंग और फन फ्राइडे",
+                culture3: "ताजे फल, स्नैक्स और अनलिमिटेड कॉफी",
+                culture4: "गेमिंग जोन और लाइब्रेरी",
+                
+                growthTitle: "📈 करियर ग्रोथ पाथ",
+                growthYear1: "साल १-२",
+                growthTitle1: "जूनियर एक्जीक्यूटिव / ट्रेनी",
+                growthText1: "नए कौशल सीखें, टीम में शामिल हों, मेंटॉरशिप पाएं।",
+                growthYear2: "साल २-४",
+                growthTitle2: "एक्जीक्यूटिव / सीनियर एक्जीक्यूटिव",
+                growthText2: "प्रोजेक्ट्स की जिम्मेदारी, नए टीम मेंबर्स को मेंटॉरिंग।",
+                growthYear3: "साल ४-६",
+                growthTitle3: "असोसिएट मैनेजर / मैनेजर",
+                growthText3: "टीम लीड करें, स्ट्रैटेजिक प्रोजेक्ट्स की जिम्मेदारी।",
+                growthYear4: "साल ६-८+",
+                growthTitle4: "सीनियर मैनेजर / डायरेक्टर",
+                growthText4: "डिपार्टमेंट लीड करें, कंपनी की दिशा तय करने में भागीदारी।",
+                
+                employeeTitle: "🗣️ हमारे टीम मेंबर्स के विचार",
+                emp1Name: "राजेश पाटील",
+                emp1Role: "सीनियर डेवलपर (३ साल)",
+                emp1Quote: "CineBook में काम करते हुए मुझे बहुत कुछ सीखने को मिला। टीम बहुत सपोर्टिव है और नई टेक्नोलॉजी सीखने के भरपूर अवसर मिलते हैं।",
+                emp1Join: "२०२१ में जॉइन किया",
+                emp2Name: "प्रिया देशमुख",
+                emp2Role: "मार्केटिंग मैनेजर (२ साल)",
+                emp2Quote: "यहां क्रिएटिविटी को बहुत प्रोत्साहन मिलता है। आपके आइडियाज हमेशा सुने जाते हैं और अप्लाई करने का मौका मिलता है। वर्क-लाइफ बैलेंस भी बहुत अच्छा है।",
+                emp2Join: "२०२२ में जॉइन किया",
+                emp3Name: "अमित जोशी",
+                emp3Role: "बिजनेस डेवलपमेंट (१.५ साल)",
+                emp3Quote: "फ्रेशर होते हुए जॉइन किया, लेकिन टीम ने बहुत सपोर्ट किया। आज मैं स्वतंत्र रूप से क्लाइंट हैंडल करता हूं। ग्रोथ के भरपूर अवसर हैं।",
+                emp3Join: "२०२३ में जॉइन किया",
+                
+                formTitle: "📝 अभी आवेदन करें",
+                firstName: "नाम",
+                lastName: "उपनाम",
+                email: "ईमेल",
+                phone: "मोबाइल नंबर",
+                positionSelect: "पोजीशन चुनें",
+                locationSelect: "शहर चुनें",
+                messagePlaceholder: "अपने बारे में संक्षिप्त जानकारी (शिक्षा, अनुभव, कौशल)",
+                submitBtn: "आवेदन भेजें",
+                successText: "आपका आवेदन सफलतापूर्वक भेज दिया गया! हम जल्द ही आपसे संपर्क करेंगे।",
+                
+                ctaTitle: "करियर शुरू करने के लिए तैयार हैं?",
+                ctaText: "हमारे साथ करियर की नई ऊंचाइयों पर पहुंचें। अभी आवेदन करें या हमसे संपर्क करें।",
+                ctaBtn: "अभी आवेदन करें",
+                
+                footerAbout: "हमारे बारे में",
+                footerAboutText: "CineBook महाराष्ट्र की सबसे बड़ी ऑनलाइन टिकट बुकिंग सिस्टम है। १० लाख+ ग्राहक, ५००+ सिनेमा।",
+                footerQuickLinks: "त्वरित लिंक",
+                footerSupport: "सहायता",
+                footerDownload: "ऐप डाउनलोड करें",
+                appText: "गूगल प्ले स्टोर और ऐप स्टोर पर उपलब्ध",
+                googlePlay: "गूगल प्ले",
+                appStore: "ऐप स्टोर",
+                copyright: "© २०२४ CineBook. सर्वाधिकार सुरक्षित। महाराष्ट्र, भारत | ❤️ से बनाया",
+                linkHome: "होम",
+                linkMovies: "फिल्में",
+                linkOffers: "ऑफर्स",
+                linkContact: "संपर्क",
+                linkAbout: "हमारे बारे में",
+                linkCareer: "करियर",
+                faq: "FAQ",
+                support: "ग्राहक सेवा",
+                feedback: "प्रतिक्रिया",
+                report: "समस्या रिपोर्ट करें"
+            },
+            english: {
+                home: "Home",
+                movies: "Movies",
+                offers: "Offers",
+                contact: "Contact",
+                about: "About Us",
+                career: "Career",
+                mainTitle: "💼 Career Opportunities",
+                mainSubtitle: "Join our team and spread the magic of cinema worldwide!",
+                
+                whyTitle: "Why Work at CineBook?",
+                why1Title: "Fast Growing Company",
+                why1Text: "We are growing at 200% annually. Opportunity to take your career to new heights.",
+                why2Title: "Great Team Culture",
+                why2Text: "Our team is young, energetic, and creative. New ideas are always encouraged.",
+                why3Title: "Learning Opportunities",
+                why3Text: "Enhance your skills through regular workshops, training, and mentorship.",
+                why4Title: "Best Benefits",
+                why4Text: "Attractive package, health insurance, flexible working hours and much more.",
+                
+                positionsTitle: "📋 Current Openings",
+                filterAll: "All",
+                filterTech: "Technical",
+                filterMarketing: "Marketing",
+                filterSales: "Sales",
+                filterOps: "Operations",
+                filterDesign: "Design",
+                
+                urgent1: "Urgent",
+                pos1Title: "Senior Frontend Developer",
+                pos1Location: "Pune (Hybrid)",
+                pos1Type: "Full-time",
+                pos1Desc: "We need an experienced Frontend Developer for our technical team. Experience with React, Next.js and modern web technologies required.",
+                req1Title: "Requirements:",
+                req1List1: "3-5 years of frontend development experience",
+                req1List2: "Excellent knowledge of React, JavaScript, HTML5, CSS3",
+                req1List3: "Experience with responsive design",
+                pos1Salary: "₹12-18 LPA",
+                
+                new2: "New",
+                pos2Title: "Digital Marketing Manager",
+                pos2Location: "Mumbai (Office)",
+                pos2Type: "Full-time",
+                pos2Desc: "We need an experienced Manager to lead our marketing team. Experience with digital campaigns, social media and brand strategy required.",
+                req2Title: "Requirements:",
+                req2List1: "4-6 years of digital marketing experience",
+                req2List2: "Knowledge of SEO, SEM, social media marketing",
+                req2List3: "Experience with analytics tools",
+                pos2Salary: "₹10-15 LPA",
+                
+                pos3Title: "Business Development Executive",
+                pos3Location: "Pune / Mumbai",
+                pos3Type: "Full-time",
+                pos3Desc: "Need experienced BD executive for new cinema partnerships and business growth.",
+                req3Title: "Requirements:",
+                req3List1: "2-4 years of sales experience",
+                req3List2: "Excellent communication skills",
+                req3List3: "Negotiation skills",
+                pos3Salary: "₹6-9 LPA",
+                
+                pos4Title: "Customer Support Executive",
+                pos4Location: "Pune (Work From Home)",
+                pos4Type: "Full-time",
+                pos4Desc: "Need customer-focused executive for our customer service team. Answer customer queries and solve problems.",
+                req4Title: "Requirements:",
+                req4List1: "1-2 years of customer support experience",
+                req4List2: "Excellent communication skills",
+                req4List3: "Knowledge of Marathi, Hindi, English",
+                pos4Salary: "₹3-5 LPA",
+                
+                urgent5: "Urgent",
+                pos5Title: "Backend Developer (Python)",
+                pos5Location: "Pune (Hybrid)",
+                pos5Type: "Full-time",
+                pos5Desc: "Need developer with Python and Django experience for our backend team.",
+                req5Title: "Requirements:",
+                req5List1: "2-4 years of Python/Django experience",
+                req5List2: "Knowledge of REST API design",
+                req5List3: "Experience with PostgreSQL/MySQL",
+                pos5Salary: "₹8-12 LPA",
+                
+                new6: "New",
+                pos6Title: "UI/UX Designer",
+                pos6Location: "Mumbai (Office)",
+                pos6Type: "Full-time",
+                pos6Desc: "Need creative UI/UX Designer for our product team. Create new designs to improve user experience.",
+                req6Title: "Requirements:",
+                req6List1: "2-4 years of UI/UX design experience",
+                req6List2: "Knowledge of Figma, Adobe XD",
+                req6List3: "Portfolio required",
+                pos6Salary: "₹7-10 LPA",
+                
+                benefitsTitle: "🎁 Special Benefits for Our Employees",
+                benefit1Title: "Health Insurance",
+                benefit1Text: "₹5 lakh health insurance cover for employee and family.",
+                benefit2Title: "Paid Leave",
+                benefit2Text: "24 days paid leave per year, 12 public holidays.",
+                benefit3Title: "Work From Home",
+                benefit3Text: "Hybrid working model - 3 days office, 2 days WFH per week.",
+                benefit4Title: "Stock Options",
+                benefit4Text: "ESOP stock options given to all employees.",
+                benefit5Title: "Learning Allowance",
+                benefit5Text: "₹25,000 annual allowance for courses and workshops.",
+                benefit6Title: "Free Movie Tickets",
+                benefit6Text: "4 free movie tickets every month for entire family.",
+                
+                cultureTitle: "✨ Our Work Culture",
+                cultureText: "At CineBook, we have created an open, inclusive and fun environment where everyone can freely express their ideas. We encourage new technology and creativity.",
+                culture1: "Open Door Policy - Talk to anyone anytime",
+                culture2: "Weekly team outings and Fun Fridays",
+                culture3: "Fresh fruits, snacks and unlimited coffee",
+                culture4: "Gaming zone and library",
+                
+                growthTitle: "📈 Career Growth Path",
+                growthYear1: "Year 1-2",
+                growthTitle1: "Junior Executive / Trainee",
+                growthText1: "Learn new skills, join team, get mentorship.",
+                growthYear2: "Year 2-4",
+                growthTitle2: "Executive / Senior Executive",
+                growthText2: "Project responsibility, mentor new team members.",
+                growthYear3: "Year 4-6",
+                growthTitle3: "Associate Manager / Manager",
+                growthText3: "Lead team, strategic project responsibility.",
+                growthYear4: "Year 6-8+",
+                growthTitle4: "Senior Manager / Director",
+                growthText4: "Lead department, participate in company direction.",
+                
+                employeeTitle: "🗣️ Our Team Members Speak",
+                emp1Name: "Rajesh Patil",
+                emp1Role: "Senior Developer (3 years)",
+                emp1Quote: "Working at CineBook has taught me a lot. The team is very supportive and there are plenty of opportunities to learn new technologies.",
+                emp1Join: "Joined in 2021",
+                emp2Name: "Priya Deshmukh",
+                emp2Role: "Marketing Manager (2 years)",
+                emp2Quote: "Creativity is encouraged here. Your ideas are always heard and you get opportunities to implement them. Work-life balance is also excellent.",
+                emp2Join: "Joined in 2022",
+                emp3Name: "Amit Joshi",
+                emp3Role: "Business Development (1.5 years)",
+                emp3Quote: "Joined as a fresher, but the team supported me a lot. Today I independently handle clients. There are plenty of growth opportunities.",
+                emp3Join: "Joined in 2023",
+                
+                formTitle: "📝 Apply Now",
+                firstName: "First Name",
+                lastName: "Last Name",
+                email: "Email",
+                phone: "Mobile Number",
+                positionSelect: "Select Position",
+                locationSelect: "Select City",
+                messagePlaceholder: "Brief about yourself (education, experience, skills)",
+                submitBtn: "Submit Application",
+                successText: "Your application has been submitted successfully! We will contact you soon.",
+                
+                ctaTitle: "Ready to start your career?",
+                ctaText: "Reach new heights in your career with us. Apply now or contact us.",
+                ctaBtn: "Apply Now",
+                
+                footerAbout: "About Us",
+                footerAboutText: "CineBook is Maharashtra's largest online ticket booking system. 1M+ Customers, 500+ Cinemas.",
+                footerQuickLinks: "Quick Links",
+                footerSupport: "Support",
+                footerDownload: "Download App",
+                appText: "Available on Google Play Store & App Store",
+                googlePlay: "Google Play",
+                appStore: "App Store",
+                copyright: "© 2024 CineBook. All rights reserved. Maharashtra, India | Made with ❤️",
+                linkHome: "Home",
+                linkMovies: "Movies",
+                linkOffers: "Offers",
+                linkContact: "Contact",
+                linkAbout: "About Us",
+                linkCareer: "Career",
+                faq: "FAQ",
+                support: "Customer Support",
+                feedback: "Feedback",
+                report: "Report Issue"
+            }
+        };
+
+        let currentLanguage = 'marathi';
+        let cartCount = 0;
+
+        // भाषा बदला
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`).classList.add('active');
+            
+            const data = languageData[lang];
+            
+            // नेव्हिगेशन
+            document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> <span class="nav-text">${data.home}</span>`;
+            document.getElementById('navMovies').innerHTML = `<i class="fas fa-film"></i> <span class="nav-text">${data.movies}</span>`;
+            document.getElementById('navOffers').innerHTML = `<i class="fas fa-tags"></i> <span class="nav-text">${data.offers}</span>`;
+            document.getElementById('navContact').innerHTML = `<i class="fas fa-phone"></i> <span class="nav-text">${data.contact}</span>`;
+            document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> <span class="nav-text">${data.about}</span>`;
+            document.getElementById('navCareer').innerHTML = `<i class="fas fa-briefcase"></i> <span class="nav-text">${data.career}</span>`;
+            
+            // हेडर
+            document.getElementById('mainTitle').innerHTML = data.mainTitle;
+            document.getElementById('mainSubtitle').innerHTML = data.mainSubtitle;
+            
+            // व्हाय CineBook
+            document.getElementById('whyTitle').innerHTML = data.whyTitle;
+            document.getElementById('why1Title').innerHTML = data.why1Title;
+            document.getElementById('why1Text').innerHTML = data.why1Text;
+            document.getElementById('why2Title').innerHTML = data.why2Title;
+            document.getElementById('why2Text').innerHTML = data.why2Text;
+            document.getElementById('why3Title').innerHTML = data.why3Title;
+            document.getElementById('why3Text').innerHTML = data.why3Text;
+            document.getElementById('why4Title').innerHTML = data.why4Title;
+            document.getElementById('why4Text').innerHTML = data.why4Text;
+            
+            // पोझिशन्स टायटल आणि फिल्टर
+            document.getElementById('positionsTitle').innerHTML = data.positionsTitle;
+            document.getElementById('filterAll').innerHTML = data.filterAll;
+            document.getElementById('filterTech').innerHTML = data.filterTech;
+            document.getElementById('filterMarketing').innerHTML = data.filterMarketing;
+            document.getElementById('filterSales').innerHTML = data.filterSales;
+            document.getElementById('filterOps').innerHTML = data.filterOps;
+            document.getElementById('filterDesign').innerHTML = data.filterDesign;
+            
+            // पोझिशन 1
+            document.getElementById('urgent1').innerHTML = data.urgent1;
+            document.getElementById('pos1Title').innerHTML = data.pos1Title;
+            document.getElementById('pos1Location').innerHTML = data.pos1Location;
+            document.getElementById('pos1Type').innerHTML = data.pos1Type;
+            document.getElementById('pos1Desc').innerHTML = data.pos1Desc;
+            document.getElementById('req1Title').innerHTML = data.req1Title;
+            const req1List = document.querySelectorAll('#req1List li');
+            if(req1List.length >= 3) {
+                req1List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req1List1}`;
+                req1List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req1List2}`;
+                req1List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req1List3}`;
+            }
+            document.getElementById('pos1Salary').innerHTML = data.pos1Salary;
+            
+            // पोझिशन 2
+            document.getElementById('new2').innerHTML = data.new2;
+            document.getElementById('pos2Title').innerHTML = data.pos2Title;
+            document.getElementById('pos2Location').innerHTML = data.pos2Location;
+            document.getElementById('pos2Type').innerHTML = data.pos2Type;
+            document.getElementById('pos2Desc').innerHTML = data.pos2Desc;
+            document.getElementById('req2Title').innerHTML = data.req2Title;
+            const req2List = document.querySelectorAll('#req2List li');
+            if(req2List.length >= 3) {
+                req2List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req2List1}`;
+                req2List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req2List2}`;
+                req2List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req2List3}`;
+            }
+            document.getElementById('pos2Salary').innerHTML = data.pos2Salary;
+            
+            // पोझिशन 3
+            document.getElementById('pos3Title').innerHTML = data.pos3Title;
+            document.getElementById('pos3Location').innerHTML = data.pos3Location;
+            document.getElementById('pos3Type').innerHTML = data.pos3Type;
+            document.getElementById('pos3Desc').innerHTML = data.pos3Desc;
+            document.getElementById('req3Title').innerHTML = data.req3Title;
+            const req3List = document.querySelectorAll('#req3List li');
+            if(req3List.length >= 3) {
+                req3List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req3List1}`;
+                req3List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req3List2}`;
+                req3List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req3List3}`;
+            }
+            document.getElementById('pos3Salary').innerHTML = data.pos3Salary;
+            
+            // पोझिशन 4
+            document.getElementById('pos4Title').innerHTML = data.pos4Title;
+            document.getElementById('pos4Location').innerHTML = data.pos4Location;
+            document.getElementById('pos4Type').innerHTML = data.pos4Type;
+            document.getElementById('pos4Desc').innerHTML = data.pos4Desc;
+            document.getElementById('req4Title').innerHTML = data.req4Title;
+            const req4List = document.querySelectorAll('#req4List li');
+            if(req4List.length >= 3) {
+                req4List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req4List1}`;
+                req4List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req4List2}`;
+                req4List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req4List3}`;
+            }
+            document.getElementById('pos4Salary').innerHTML = data.pos4Salary;
+            
+            // पोझिशन 5
+            document.getElementById('urgent5').innerHTML = data.urgent5;
+            document.getElementById('pos5Title').innerHTML = data.pos5Title;
+            document.getElementById('pos5Location').innerHTML = data.pos5Location;
+            document.getElementById('pos5Type').innerHTML = data.pos5Type;
+            document.getElementById('pos5Desc').innerHTML = data.pos5Desc;
+            document.getElementById('req5Title').innerHTML = data.req5Title;
+            const req5List = document.querySelectorAll('#req5List li');
+            if(req5List.length >= 3) {
+                req5List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req5List1}`;
+                req5List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req5List2}`;
+                req5List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req5List3}`;
+            }
+            document.getElementById('pos5Salary').innerHTML = data.pos5Salary;
+            
+            // पोझिशन 6
+            document.getElementById('new6').innerHTML = data.new6;
+            document.getElementById('pos6Title').innerHTML = data.pos6Title;
+            document.getElementById('pos6Location').innerHTML = data.pos6Location;
+            document.getElementById('pos6Type').innerHTML = data.pos6Type;
+            document.getElementById('pos6Desc').innerHTML = data.pos6Desc;
+            document.getElementById('req6Title').innerHTML = data.req6Title;
+            const req6List = document.querySelectorAll('#req6List li');
+            if(req6List.length >= 3) {
+                req6List[0].innerHTML = `<i class="fas fa-circle"></i> ${data.req6List1}`;
+                req6List[1].innerHTML = `<i class="fas fa-circle"></i> ${data.req6List2}`;
+                req6List[2].innerHTML = `<i class="fas fa-circle"></i> ${data.req6List3}`;
+            }
+            document.getElementById('pos6Salary').innerHTML = data.pos6Salary;
+            
+            // बेनिफिट्स
+            document.getElementById('benefitsTitle').innerHTML = data.benefitsTitle;
+            document.getElementById('benefit1Title').innerHTML = data.benefit1Title;
+            document.getElementById('benefit1Text').innerHTML = data.benefit1Text;
+            document.getElementById('benefit2Title').innerHTML = data.benefit2Title;
+            document.getElementById('benefit2Text').innerHTML = data.benefit2Text;
+            document.getElementById('benefit3Title').innerHTML = data.benefit3Title;
+            document.getElementById('benefit3Text').innerHTML = data.benefit3Text;
+            document.getElementById('benefit4Title').innerHTML = data.benefit4Title;
+            document.getElementById('benefit4Text').innerHTML = data.benefit4Text;
+            document.getElementById('benefit5Title').innerHTML = data.benefit5Title;
+            document.getElementById('benefit5Text').innerHTML = data.benefit5Text;
+            document.getElementById('benefit6Title').innerHTML = data.benefit6Title;
+            document.getElementById('benefit6Text').innerHTML = data.benefit6Text;
+            
+            // कल्चर
+            document.getElementById('cultureTitle').innerHTML = data.cultureTitle;
+            document.getElementById('cultureText').innerHTML = data.cultureText;
+            document.getElementById('culture1').innerHTML = data.culture1;
+            document.getElementById('culture2').innerHTML = data.culture2;
+            document.getElementById('culture3').innerHTML = data.culture3;
+            document.getElementById('culture4').innerHTML = data.culture4;
+            
+            // ग्रोथ
+            document.getElementById('growthTitle').innerHTML = data.growthTitle;
+            document.getElementById('growthYear1').innerHTML = data.growthYear1;
+            document.getElementById('growthTitle1').innerHTML = data.growthTitle1;
+            document.getElementById('growthText1').innerHTML = data.growthText1;
+            document.getElementById('growthYear2').innerHTML = data.growthYear2;
+            document.getElementById('growthTitle2').innerHTML = data.growthTitle2;
+            document.getElementById('growthText2').innerHTML = data.growthText2;
+            document.getElementById('growthYear3').innerHTML = data.growthYear3;
+            document.getElementById('growthTitle3').innerHTML = data.growthTitle3;
+            document.getElementById('growthText3').innerHTML = data.growthText3;
+            document.getElementById('growthYear4').innerHTML = data.growthYear4;
+            document.getElementById('growthTitle4').innerHTML = data.growthTitle4;
+            document.getElementById('growthText4').innerHTML = data.growthText4;
+            
+            // टेस्टिमोनियल्स
+            document.getElementById('employeeTitle').innerHTML = data.employeeTitle;
+            document.getElementById('emp1Name').innerHTML = data.emp1Name;
+            document.getElementById('emp1Role').innerHTML = data.emp1Role;
+            document.getElementById('emp1Quote').innerHTML = data.emp1Quote;
+            document.getElementById('emp1Join').innerHTML = data.emp1Join;
+            document.getElementById('emp2Name').innerHTML = data.emp2Name;
+            document.getElementById('emp2Role').innerHTML = data.emp2Role;
+            document.getElementById('emp2Quote').innerHTML = data.emp2Quote;
+            document.getElementById('emp2Join').innerHTML = data.emp2Join;
+            document.getElementById('emp3Name').innerHTML = data.emp3Name;
+            document.getElementById('emp3Role').innerHTML = data.emp3Role;
+            document.getElementById('emp3Quote').innerHTML = data.emp3Quote;
+            document.getElementById('emp3Join').innerHTML = data.emp3Join;
+            
+            // फॉर्म
+            document.getElementById('formTitle').innerHTML = data.formTitle;
+            document.getElementById('firstName').placeholder = data.firstName;
+            document.getElementById('lastName').placeholder = data.lastName;
+            document.getElementById('email').placeholder = data.email;
+            document.getElementById('phone').placeholder = data.phone;
+            
+            const positionSelect = document.getElementById('position');
+            positionSelect.options[0].text = data.positionSelect;
+            
+            const locationSelect = document.getElementById('location');
+            locationSelect.options[0].text = data.locationSelect;
+            
+            document.getElementById('message').placeholder = data.messagePlaceholder;
+            document.getElementById('submitBtn').innerHTML = `<span>${data.submitBtn}</span> <i class="fas fa-paper-plane"></i>`;
+            document.getElementById('successText').innerHTML = data.successText;
+            
+            // सीटीए
+            document.getElementById('ctaTitle').innerHTML = data.ctaTitle;
+            document.getElementById('ctaText').innerHTML = data.ctaText;
+            document.getElementById('ctaBtn').innerHTML = data.ctaBtn;
+            
+            // फूटर
+            document.getElementById('footerAbout').innerHTML = data.footerAbout;
+            document.getElementById('footerAboutText').innerHTML = data.footerAboutText;
+            document.getElementById('footerQuickLinks').innerHTML = data.footerQuickLinks;
+            document.getElementById('footerSupport').innerHTML = data.footerSupport;
+            document.getElementById('footerDownload').innerHTML = data.footerDownload;
+            document.getElementById('appText').innerHTML = data.appText;
+            document.getElementById('googlePlay').innerHTML = data.googlePlay;
+            document.getElementById('appStore').innerHTML = data.appStore;
+            document.getElementById('copyright').innerHTML = data.copyright;
+            
+            document.getElementById('linkHome').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkHome}</span>`;
+            document.getElementById('linkMovies').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkMovies}</span>`;
+            document.getElementById('linkOffers').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkOffers}</span>`;
+            document.getElementById('linkContact').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkContact}</span>`;
+            document.getElementById('linkAbout').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkAbout}</span>`;
+            document.getElementById('linkCareer').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkCareer}</span>`;
+            document.getElementById('faqLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.faq}</span>`;
+            document.getElementById('supportLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.support}</span>`;
+            document.getElementById('feedbackLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.feedback}</span>`;
+            document.getElementById('reportLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.report}</span>`;
+        }
+
+        // फिल्टर पोझिशन्स
+        function filterPositions(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const cards = document.querySelectorAll('.position-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // अर्ज फॉर्म उघडा
+        function openApplyForm(position) {
+            document.getElementById('applicationSection').scrollIntoView({behavior: 'smooth'});
+            
+            const positionSelect = document.getElementById('position');
+            for(let i = 0; i < positionSelect.options.length; i++) {
+                if(positionSelect.options[i].text.includes(position)) {
+                    positionSelect.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+
+        // फॉर्म सबमिट
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const position = document.getElementById('position').value;
+            const location = document.getElementById('location').value;
+            const message = document.getElementById('message').value;
+            const resume = document.getElementById('resume').files[0];
+            
+            if (!firstName || !lastName || !email || !phone || !position || !location || !message || !resume) {
+                alert(currentLanguage === 'english' ? '❌ Please fill all fields!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया सभी फ़ील्ड भरें!' : 
+                      '❌ कृपया सर्व फील्ड्स भरा!');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                alert(currentLanguage === 'english' ? '❌ Please enter a valid email!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया वैध ईमेल दर्ज करें!' : 
+                      '❌ कृपया वैध ईमेल टाका!');
+                return;
+            }
+            
+            if (!/^\d{10}$/.test(phone)) {
+                alert(currentLanguage === 'english' ? '❌ Please enter a valid 10-digit phone number!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया वैध 10 अंकों का फोन नंबर दर्ज करें!' : 
+                      '❌ कृपया वैध 10 अंकांचा फोन नंबर टाका!');
+                return;
+            }
+            
+            if (resume.size > 5 * 1024 * 1024) {
+                alert(currentLanguage === 'english' ? '❌ File size should be less than 5MB!' : 
+                      currentLanguage === 'hindi' ? '❌ फ़ाइल का आकार 5MB से कम होना चाहिए!' : 
+                      '❌ फाइलचा आकार ५MB पेक्षा कमी असावा!');
+                return;
+            }
+            
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            
+            event.target.reset();
+            
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        }
+
+        // कार्ट व्यू
+        function viewCart() {
+            const msg = currentLanguage === 'english' 
+                ? `🛒 You have ${cartCount} items in cart`
+                : (currentLanguage === 'hindi' 
+                    ? `🛒 आपके पास ${cartCount} आइटम हैं`
+                    : `🛒 तुमच्याकडे ${cartCount} आयटम आहेत`);
+            alert(msg);
+        }
+
+        // पेज लोड झाल्यावर
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'marathi';
+            changeLanguage(savedLang);
+        };
+
+        // स्क्रोल इफेक्ट
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(0,0,0,0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'rgba(0,0,0,0.8)';
+                navbar.style.backdropFilter = 'blur(15px)';
+            }
+        });
+
+        // लिंक्स क्लिक इव्हेंट
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const msg = currentLanguage === 'english' 
+                    ? '🚧 This page is under construction!'
+                    : (currentLanguage === 'hindi' 
+                        ? '🚧 यह पेज निर्माणाधीन है!'
+                        : '🚧 हे पेज बांधकाम सुरू आहे!');
+                alert(msg);
+            });
+        });
+    </script>
+</body>
+</html>

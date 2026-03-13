@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - मराठी | हिंदी | English</title>
+    <!-- गूगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f0f;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* अॅनिमेटेड बॅकग्राउंड */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+
+        .bg-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><circle cx="10" cy="10" r="2" fill="white"/><circle cx="90" cy="30" r="3" fill="white"/><circle cx="50" cy="80" r="4" fill="white"/><circle cx="30" cy="60" r="2" fill="white"/><circle cx="70" cy="20" r="3" fill="white"/><circle cx="20" cy="90" r="2" fill="white"/><circle cx="80" cy="70" r="3" fill="white"/><circle cx="40" cy="40" r="2" fill="white"/></svg>');
+            animation: moveParticles 20s linear infinite;
+        }
+
+        @keyframes moveParticles {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        /* नेव्हिगेशन बार */
+        .navbar {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lang-btn:hover::before {
+            width: 200px;
+            height: 200px;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: gold;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: gold;
+            transform: translateY(-2px);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333 !important;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+
+        .login-btn:hover {
+            background: transparent;
+            color: gold !important;
+            border-color: gold;
+            transform: translateY(-2px);
+        }
+
+        .login-btn::after {
+            display: none;
+        }
+
+        /* इमेज स्लाइडर */
+        .slider-container {
+            position: relative;
+            max-width: 1400px;
+            margin: 2rem auto;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            border: 3px solid rgba(255,215,0,0.3);
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 650px;
+            object-fit: cover;
+            filter: brightness(0.8);
+            transition: filter 0.5s;
+        }
+
+        .slide:hover img {
+            filter: brightness(1);
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            right: 50px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9), rgba(102,126,234,0.3));
+            padding: 3rem;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            color: white;
+            animation: slideUp 1s ease;
+            border-left: 5px solid gold;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide-content h2 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+
+        .slide-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .book-now {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+
+        .book-now::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .book-now:hover::before {
+            left: 100%;
+        }
+
+        .book-now:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(255,215,0,0.5);
+        }
+
+        .trailer-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid gold;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .trailer-btn:hover {
+            background: gold;
+            color: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(255,215,0,0.3);
+        }
+
+        /* स्लाइडर कंट्रोल्स */
+        .slider-controls {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            z-index: 10;
+        }
+
+        .control-btn {
+            background: rgba(255,215,0,0.2);
+            color: gold;
+            border: 2px solid gold;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background: gold;
+            color: #333;
+            transform: scale(1.2);
+            box-shadow: 0 0 30px gold;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .dot.active {
+            background: gold;
+            transform: scale(1.5);
+            border-color: white;
+            box-shadow: 0 0 20px gold;
+        }
+
+        .dot:hover {
+            background: gold;
+            transform: scale(1.2);
+        }
+
+        /* क्विक बुकिंग सेक्शन */
+        .quick-booking {
+            background: linear-gradient(135deg, rgba(102,126,234,0.2), rgba(118,75,162,0.2));
+            backdrop-filter: blur(10px);
+            padding: 4rem 2rem;
+            margin: 4rem auto;
+            max-width: 1300px;
+            border-radius: 40px;
+            text-align: center;
+            border: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quick-booking::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .quick-booking h2 {
+            font-size: 3rem;
+            margin-bottom: 2.5rem;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-form {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid rgba(255,215,0,0.3);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-group select option {
+            background: #333;
+            color: white;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            outline: none;
+            border-color: gold;
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            transform: scale(1.02);
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 1.2rem 4rem;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(255,215,0,0.4);
+        }
+
+        /* नवीन चित्रपट सेक्शन */
+        .new-movies {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .view-all {
+            color: gold;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+            padding: 0.8rem 2rem;
+            border: 2px solid gold;
+            border-radius: 50px;
+        }
+
+        .view-all:hover {
+            background: gold;
+            color: #333;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.3);
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .movie-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid rgba(255,215,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 30px 50px rgba(255,215,0,0.3);
+            border-color: gold;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .movie-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .movie-info {
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0,0,0,0.8), transparent);
+        }
+
+        .movie-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+            color: gold;
+        }
+
+        .movie-info p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .rating {
+            color: gold;
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .rating span {
+            color: rgba(255,255,255,0.5);
+            margin-left: 0.5rem;
+        }
+
+        .movie-card .book-now-small {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .movie-card .book-now-small:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255,215,0,0.4);
+        }
+
+        .language-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .trending-badge {
+            background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 2;
+            animation: pulse 2s infinite;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+
+        /* सिटीज सेक्शन */
+        .cities {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+            color: #0f0f0f;
+        }
+
+        .cities h2 {
+            text-align: center;
+            color: #0f0f0f;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #181616, rgb(13, 12, 10));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .city-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 2rem;
+        }
+
+        .city-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 2px solid rgba(255,215,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .city-card:hover::before {
+            left: 100%;
+        }
+
+        .city-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            border-color: gold;
+            box-shadow: 0 20px 40px rgba(255,215,0,0.3);
+        }
+
+        .city-card i {
+            font-size: 3.5rem;
+            color: gold;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .city-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .city-card p {
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+        }
+
+        /* ऑफर सेक्शन */
+        .offers {
+            max-width: 1400px;
+            margin: 6rem auto;
+            padding: 0 2rem;
+        }
+
+        .offers h2 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .offer-card {
+            background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(255,142,83,0.1));
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 30px;
+            text-align: center;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            border-color: gold;
+            box-shadow: 0 20px 40px rgba(255,215,0,0.3);
+        }
+
+        .offer-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        .offer-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: gold;
+        }
+
+        .offer-card p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .offer-code {
+            background: rgba(255,215,0,0.2);
+            padding: 1rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: gold;
+            border: 2px dashed gold;
+        }
+/* फूटर - प्रीमियम व्हर्जन */
+footer {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 5rem 2rem 2rem;
+    margin-top: 6rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 3px solid gold;
+    box-shadow: 0 -20px 40px rgba(0,0,0,0.5);
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(102,126,234,0.1) 0%, transparent 50%);
+    animation: footerGlow 8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+footer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, gold, #ff6b6b, #667eea, gold, transparent);
+    animation: footerLine 3s linear infinite;
+}
+
+@keyframes footerGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes footerLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-section {
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 30px;
+    border: 2px solid rgba(255,215,0,0.2);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-section:hover {
+    transform: translateY(-10px);
+    border-color: gold;
+    box-shadow: 0 20px 40px rgba(255,215,0,0.2);
+}
+
+.footer-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+    transition: left 0.5s;
+}
+
+.footer-section:hover::before {
+    left: 100%;
+}
+
+.footer-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: gold;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 0 15px rgba(255,215,0,0.5);
+    position: relative;
+    padding-bottom: 0.8rem;
+}
+
+.footer-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, gold, #ff6b6b);
+    border-radius: 3px;
+    animation: lineWidth 3s ease-in-out infinite;
+}
+
+@keyframes lineWidth {
+    0%, 100% { width: 50px; }
+    50% { width: 80px; }
+}
+
+.footer-section p {
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 1rem;
+    transform: translateX(0);
+    transition: transform 0.3s;
+}
+
+.footer-section ul li:hover {
+    transform: translateX(8px);
+}
+
+.footer-section ul li a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: all 0.3s;
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-section ul li a i {
+    color: gold;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: gold;
+    text-shadow: 0 0 10px rgba(255,215,0,0.5);
+}
+
+.footer-section ul li a:hover i {
+    transform: translateX(5px) scale(1.2);
+    color: #ff6b6b;
+}
+
+/* सोशल लिंक्स */
+.social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.5rem;
+    transition: all 0.4s;
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 2px solid rgba(255,215,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.social-links a::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,215,0,0.3), transparent);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+}
+
+.social-links a:hover::before {
+    width: 80px;
+    height: 80px;
+}
+
+.social-links a:hover {
+    color: gold;
+    transform: translateY(-5px) scale(1.1);
+    background: rgba(255,215,0,0.15);
+    border-color: gold;
+    box-shadow: 0 10px 20px rgba(255,215,0,0.4);
+}
+
+/* अ‍ॅप बटन्स */
+.app-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.app-btn {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,215,0,0.1));
+    border: 2px solid rgba(255,215,0,0.3);
+    color: white;
+    padding: 1rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.app-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,215,0,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.app-btn:hover::before {
+    left: 100%;
+}
+
+.app-btn:hover {
+    background: linear-gradient(135deg, gold, #ffd700);
+    color: #333;
+    transform: translateY(-3px) scale(1.02);
+    border-color: white;
+    box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+}
+
+.app-btn i {
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.app-btn:hover i {
+    transform: rotate(360deg);
+}
+
+/* न्यूजलेटर */
+.newsletter {
+    margin-top: 1.5rem;
+}
+
+.newsletter-input {
+    display: flex;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.05);
+    padding: 0.5rem;
+    border-radius: 50px;
+    border: 2px solid rgba(255,215,0,0.2);
+    transition: all 0.3s;
+}
+
+.newsletter-input:focus-within {
+    border-color: gold;
+    box-shadow: 0 0 20px rgba(255,215,0,0.3);
+}
+
+.newsletter-input input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 0.8rem 1rem;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.newsletter-input input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.newsletter-btn {
+    background: linear-gradient(135deg, gold, #ffd700);
+    border: none;
+    color: #333;
+    padding: 0.8rem 1.5rem;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+}
+
+.newsletter-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+}
+
+/* कॉपीराइट */
+.copyright {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 2px solid rgba(255,215,0,0.2);
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.copyright i {
+    color: gold;
+    font-size: 1.2rem;
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.2); color: #ff6b6b; }
+    50% { transform: scale(1); color: gold; }
+    75% { transform: scale(1.2); color: #ff6b6b; }
+}
+    </style>
+</head>
+<body>
+    <!-- लोडिंग बार -->
+    <div class="loading-bar"></div>
+
+    <!-- अॅनिमेटेड बॅकग्राउंड -->
+    <div class="animated-bg">
+        <div class="bg-particles"></div>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- नेव्हिगेशन बार -->
+    <nav class="navbar">
+        <div class="logo">
+            🎬 CineBook
+            <span>LIVE</span>
+        </div>
+
+        <!-- भाषा निवडक -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('marathi')" id="langMarathi" data-tooltip="मराठी">🇮🇳 मराठी</button>
+            <button class="lang-btn" onclick="changeLanguage('hindi')" id="langHindi" data-tooltip="हिंदी">🇮🇳 हिंदी</button>
+            <button class="lang-btn" onclick="changeLanguage('english')" id="langEnglish" data-tooltip="English">🇬🇧 English</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" id="navHome">होम</a>
+            <a href="movie.html" id="navMovies">चित्रपट</a>
+            <a href="offers.html" id="navOffers">ऑफर्स</a>
+            <a href="contact.html" id="navContact">संपर्क</a>
+            <a href="signlogin.html" class="login-btn" id="navLogin">🔐 लॉगिन / साइन अप</a>
+        </div>
+    </nav>
+
+    <!-- इमेज स्लाइडर -->
+    <div class="slider-container">
+        <div class="slider" id="slider">
+            <!-- स्लाइड १ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=600&q=80" alt="Jawan 2">
+                <div class="slide-content marathi-content">
+                    <h2>🔥 जवान २</h2>
+                    <p>या वर्षातील सर्वात मोठा अॅक्शन चित्रपट. २५ डिसेंबरला फक्त सिनेमागृहात</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ आता बुक करा</button>
+                        <button class="trailer-btn">▶️ ट्रेलर पहा</button>
+                    </div>
+                </div>
+                <div class="slide-content hindi-content" style="display: none;">
+                    <h2>🔥 जवान २</h2>
+                    <p>इस साल की सबसे बड़ी एक्शन फिल्म। २५ दिसंबर को सिर्फ सिनेमाघरों में</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ अभी बुक करें</button>
+                        <button class="trailer-btn">▶️ ट्रेलर देखें</button>
+                    </div>
+                </div>
+                <div class="slide-content english-content" style="display: none;">
+                    <h2>🔥 Jawan 2</h2>
+                    <p>The biggest action movie of the year. In cinemas December 25</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ Book Now</button>
+                        <button class="trailer-btn">▶️ Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- स्लाइड २ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=600&q=80" alt="Pushpa 2">
+                <div class="slide-content marathi-content">
+                    <h2>🌲 पुष्पा २</h2>
+                    <p>थम्मा थम्मा... नियम तोडण्याचा नियम. १ जानेवारीला येतोय</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ आता बुक करा</button>
+                        <button class="trailer-btn">▶️ ट्रेलर पहा</button>
+                    </div>
+                </div>
+                <div class="slide-content hindi-content" style="display: none;">
+                    <h2>🌲 पुष्पा २</h2>
+                    <p>थम्मा थम्मा... नियम तोड़ने का नियम। १ जनवरी को आ रही है</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ अभी बुक करें</button>
+                        <button class="trailer-btn">▶️ ट्रेलर देखें</button>
+                    </div>
+                </div>
+                <div class="slide-content english-content" style="display: none;">
+                    <h2>🌲 Pushpa 2</h2>
+                    <p>The rule of breaking rules. Coming January 1</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ Book Now</button>
+                        <button class="trailer-btn">▶️ Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- स्लाइड ३ -->
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1535016120720-40c646be5580?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=600&q=80" alt="Singham Again">
+                <div class="slide-content marathi-content">
+                    <h2>🦁 सिंघम अगेन</h2>
+                    <p>रोहित शेट्टीचा महाअवतार. १५ ऑगस्टला भव्य प्रदर्शन</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ आता बुक करा</button>
+                        <button class="trailer-btn">▶️ ट्रेलर पहा</button>
+                    </div>
+                </div>
+                <div class="slide-content hindi-content" style="display: none;">
+                    <h2>🦁 सिंघम अगेन</h2>
+                    <p>रोहित शेट्टी का महाअवतार। १५ अगस्त को भव्य प्रदर्शन</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ अभी बुक करें</button>
+                        <button class="trailer-btn">▶️ ट्रेलर देखें</button>
+                    </div>
+                </div>
+                <div class="slide-content english-content" style="display: none;">
+                    <h2>🦁 Singham Again</h2>
+                    <p>Rohit Shetty's mega avatar. Releasing August 15</p>
+                    <div class="slide-buttons">
+                        <button class="book-now">🎟️ Book Now</button>
+                        <button class="trailer-btn">▶️ Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- स्लाइडर कंट्रोल्स -->
+        <div class="slider-controls">
+            <button class="control-btn" onclick="prevSlide()">❮</button>
+            <button class="control-btn" onclick="nextSlide()">❯</button>
+        </div>
+
+        <!-- स्लाइडर डॉट्स -->
+        <div class="slider-dots" id="sliderDots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+    </div>
+
+    <!-- क्विक बुकिंग सेक्शन -->
+    <div class="quick-booking">
+        <h2 id="quickBookingTitle">⚡ झटपट बुकिंग</h2>
+        <div class="booking-form">
+            <div class="form-group">
+                <select id="movieSelect">
+                    <option value="jawan2">जवान २</option>
+                    <option value="pushpa2">पुष्पा २</option>
+                    <option value="singham">सिंघम अगेन</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select id="citySelect">
+                    <option value="mumbai">मुंबई</option>
+                    <option value="pune">पुणे</option>
+                    <option value="nagpur">नागपूर</option>
+                    <option value="delhi">दिल्ली</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="date" id="dateSelect">
+            </div>
+            <button class="search-btn" id="searchBtn">🔍 सीट शोधा</button>
+        </div>
+    </div>
+
+    <!-- नवीन चित्रपट सेक्शन -->
+    <div class="new-movies">
+        <div class="section-header">
+            <h2 id="newMoviesTitle">🎬 नवीन चित्रपट</h2>
+            <a href="#" class="view-all" id="viewAllLink">सर्व पहा →</a>
+        </div>
+
+        <div class="movie-grid">
+            <div class="movie-card">
+                <span class="trending-badge" id="trending1">🔥 ट्रेंडिंग</span>
+                <span class="language-tag">हिंदी</span>
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400&q=80" alt="Fighter">
+                <div class="movie-info">
+                    <h3>फाईटर</h3>
+                    <div class="rating">★★★★★ <span>4.5/5</span></div>
+                    <p>✈️ अॅक्शन / थ्रिलर</p>
+                    <p>⏰ २:००, ५:००, ८:००</p>
+                    <button class="book-now-small">🎟️ बुक करा</button>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <span class="language-tag">मराठी</span>
+                <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400&q=80" alt="Bala">
+                <div class="movie-info">
+                    <h3>बाळा</h3>
+                    <div class="rating">★★★★☆ <span>4.2/5</span></div>
+                    <p>🎭 ड्रामा / फॅमिली</p>
+                    <p>⏰ १:००, ४:००, ७:००</p>
+                    <button class="book-now-small">🎟️ बुक करा</button>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <span class="language-tag">हिंदी</span>
+                <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400&q=80" alt="Dunki">
+                <div class="movie-info">
+                    <h3>डंकी</h3>
+                    <div class="rating">★★★★★ <span>4.8/5</span></div>
+                    <p>😂 कॉमेडी / ड्रामा</p>
+                    <p>⏰ १२:००, ३:००, ६:००</p>
+                    <button class="book-now-small">🎟️ बुक करा</button>
+                </div>
+            </div>
+
+            <div class="movie-card">
+                <span class="language-tag">मराठी</span>
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=400&q=80" alt="Nach Ga Ghuma">
+                <div class="movie-info">
+                    <h3>नाच ग घुमा</h3>
+                    <div class="rating">★★★★☆ <span>4.0/5</span></div>
+                    <p>💃 कॉमेडी / ड्रामा</p>
+                    <p>⏰ ११:००, २:००, ५:००</p>
+                    <button class="book-now-small">🎟️ बुक करा</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ऑफर सेक्शन -->
+    <div class="offers">
+        <h2>🏷️ स्पेशल ऑफर्स</h2>
+        <div class="offer-grid">
+            <div class="offer-card">
+                <div class="offer-icon">🎉</div>
+                <h3>पहिलं बुकिंग</h3>
+                <p>पहिल्या बुकिंगवर ५०% सूट</p>
+                <div class="offer-code">FIRST50</div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">👥</div>
+                <h3>ग्रुप बुकिंग</h3>
+                <p>४ टिकिट्स घ्या, १ फ्री</p>
+                <div class="offer-code">GROUP4</div>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">💎</div>
+                <h3>सोमवार स्पेशल</h3>
+                <p>सोमवारी सगळ्या टिकिट्सवर ३०% सूट</p>
+                <div class="offer-code">MON30</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- शहरे सेक्शन -->
+    <div class="cities">
+        <h2 id="citiesTitle">🏙️ लोकप्रिय शहरे</h2>
+        <div class="city-grid">
+            <div class="city-card" data-tooltip="मुंबई - १२५ सिनेमा">
+                <i>🏙️</i>
+                <h3>मुंबई</h3>
+                <p>१२५ सिनेमा</p>
+            </div>
+            <div class="city-card" data-tooltip="पुणे - ८० सिनेमा">
+                <i>🏛️</i>
+                <h3>पुणे</h3>
+                <p>८० सिनेमा</p>
+            </div>
+            <div class="city-card" data-tooltip="नागपूर - ४५ सिनेमा">
+                <i>🏰</i>
+                <h3>नागपूर</h3>
+                <p>४५ सिनेमा</p>
+            </div>
+            <div class="city-card" data-tooltip="औरंगाबाद - ३० सिनेमा">
+                <i>🕌</i>
+                <h3>औरंगाबाद</h3>
+                <p>३० सिनेमा</p>
+            </div>
+            <div class="city-card" data-tooltip="नाशिक - ३५ सिनेमा">
+                <i>🏯</i>
+                <h3>नाशिक</h3>
+                <p>३५ सिनेमा</p>
+            </div>
+            <div class="city-card" data-tooltip="ठाणे - ४० सिनेमा">
+                <i>🗼</i>
+                <h3>ठाणे</h3>
+                <p>४० सिनेमा</p>
+            </div>
+        </div>
+    </div>
+<!-- फूटर -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3 id="footerAbout"><i class="fas fa-info-circle"></i> आमच्याबद्दल</h3>
+            <p id="footerAboutText">CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.</p>
+             <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+        </div>
+
+        <div class="footer-section">
+            <h3 id="footerQuickLinks"><i class="fas fa-link"></i> जलद दुवे</h3>
+            <ul>
+                <li><a href="about.html" id="linkAbout"><i class="fas fa-chevron-right"></i> आमच्याबद्दल</a></li>
+                <li><a href="contact.html" id="linkContact"><i class="fas fa-chevron-right"></i> संपर्क करा</a></li>
+                <li><a href="index.html" id="linkTerms"><i class="fas fa-chevron-right"></i> अटी व शर्ती</a></li>
+                <li><a href="privacy.html" id="linkPrivacy"><i class="fas fa-chevron-right"></i> गोपनीयता धोरण</a></li>
+                <li><a href="carrier.html" id="linkCareer"><i class="fas fa-chevron-right"></i> करिअर</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3 id="footerSupport"><i class="fas fa-headset"></i> मदत</h3>
+            <ul>
+                <li><a href="faq.html" id="faqLink"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                <li><a href="support.html" id="supportLink"><i class="fas fa-chevron-right"></i> ग्राहक सेवा</a></li>
+                <li><a href="index.html" id="feedbackLink"><i class="fas fa-chevron-right"></i> अभिप्राय</a></li>
+                <li><a href="index.html" id="reportLink"><i class="fas fa-chevron-right"></i> समस्या नोंदवा</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3 id="footerDownload"><i class="fas fa-download"></i> डाउनलोड अ‍ॅप</h3>
+            <p id="appText">गूगल प्ले स्टोअर आणि अ‍ॅप स्टोअरवर उपलब्ध</p>
+            <div class="app-buttons">
+                <button class="app-btn" onclick="window.open('https://play.google.com')">
+                    <i class="fab fa-google-play"></i> <span id="googlePlay">गूगल प्ले</span>
+                </button>
+                <button class="app-btn" onclick="window.open('https://apple.com')">
+                    <i class="fab fa-apple"></i> <span id="appStore">अ‍ॅप स्टोअर</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3><i class="fas fa-envelope"></i> <span id="newsletterTitle">न्यूजलेटर</span></h3>
+            <p id="newsletterText">नवीन चित्रपट आणि ऑफर्ससाठी सबस्क्राईब करा</p>
+            <div class="newsletter">
+                <div class="newsletter-input">
+                    <input type="email" placeholder="तुमचा ईमेल" id="newsletterEmail">
+                    <button class="newsletter-btn" onclick="subscribeNewsletter()" id="subscribeBtn">सबस्क्राईब</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright" id="copyright">
+        © २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत <i class="fas fa-heart"></i> ने बनवले
+    </div>
+</footer>
+    <script>
+        // स्लाइडर व्हेरिएबल्स
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        const slider = document.getElementById('slider');
+        const totalSlides = slides.length;
+
+        // स्लाइडर फंक्शन्स
+        function showSlide(index) {
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // डॉट्स अपडेट करा
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+        }
+
+        // ऑटोमॅटिक स्लाइडर
+        setInterval(nextSlide, 5000);
+
+        // भाषा बदलण्यासाठी फंक्शन
+        function changeLanguage(lang) {
+            // सगळ्या भाषा बटन्समधून active क्लास काढा
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // निवडलेल्या भाषेला active क्लास लावा
+            if (lang === 'marathi') {
+                document.getElementById('langMarathi').classList.add('active');
+                showMarathiContent();
+            } else if (lang === 'hindi') {
+                document.getElementById('langHindi').classList.add('active');
+                showHindiContent();
+            } else if (lang === 'english') {
+                document.getElementById('langEnglish').classList.add('active');
+                showEnglishContent();
+            }
+
+            // भाषा सेटिंग सेव करा
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // मराठी कंटेंट शो करा
+        function showMarathiContent() {
+            // स्लाइडर कंटेंट
+            document.querySelectorAll('.marathi-content').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.hindi-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.english-content').forEach(el => el.style.display = 'none');
+
+            // नेव्हिगेशन
+            document.getElementById('navHome').textContent = 'होम';
+            document.getElementById('navMovies').textContent = 'चित्रपट';
+            document.getElementById('navOffers').textContent = 'ऑफर्स';
+            document.getElementById('navContact').textContent = 'संपर्क';
+            document.getElementById('navLogin').innerHTML = '🔐 लॉगिन / साइन अप';
+
+            // सेक्शन टायटल
+            document.getElementById('quickBookingTitle').innerHTML = '⚡ झटपट बुकिंग';
+            document.getElementById('newMoviesTitle').innerHTML = '🎬 नवीन चित्रपट';
+            document.getElementById('citiesTitle').innerHTML = '🏙️ लोकप्रिय शहरे';
+            document.getElementById('viewAllLink').innerHTML = 'सर्व पहा →';
+            document.getElementById('searchBtn').innerHTML = '🔍 सीट शोधा';
+
+            // फूटर
+            document.getElementById('footerAbout').innerHTML = '📌 आमच्याबद्दल';
+            document.getElementById('footerAboutText').innerHTML = 'CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.';
+            document.getElementById('footerQuickLinks').innerHTML = '🔗 जलद दुवे';
+            document.getElementById('footerSupport').innerHTML = '🆘 मदत';
+            document.getElementById('footerDownload').innerHTML = '📱 डाउनलोड अ‍ॅप';
+            document.getElementById('copyright').innerHTML = '© २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत | ❤️ ने बनवले';
+
+            // लिंक्स
+            document.getElementById('linkAbout').innerHTML = '📌 आमच्याबद्दल';
+            document.getElementById('linkContact').innerHTML = '📞 संपर्क करा';
+            document.getElementById('linkTerms').innerHTML = '📜 अटी व शर्ती';
+            document.getElementById('linkPrivacy').innerHTML = '🔒 गोपनीयता धोरण';
+            document.getElementById('faqLink').innerHTML = '❓ FAQ';
+            document.getElementById('supportLink').innerHTML = '👥 ग्राहक सेवा';
+            document.getElementById('feedbackLink').innerHTML = '💬 अभिप्राय';
+            document.getElementById('linkCareer').innerHTML = '💼 करिअर';
+            document.getElementById('reportLink').innerHTML = '⚠️ समस्या नोंदवा';
+
+            // ट्रेंडिंग बॅज
+            document.getElementById('trending1').innerHTML = '🔥 ट्रेंडिंग';
+
+            // सिलेक्ट ऑप्शन्स
+            updateSelectOptions('marathi');
+        }
+
+        // हिंदी कंटेंट शो करा
+        function showHindiContent() {
+            document.querySelectorAll('.marathi-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.hindi-content').forEach(el => el.style.display = 'block');
+            document.querySelectorAll('.english-content').forEach(el => el.style.display = 'none');
+
+            document.getElementById('navHome').textContent = 'होम';
+            document.getElementById('navMovies').textContent = 'फिल्में';
+            document.getElementById('navOffers').textContent = 'ऑफर्स';
+            document.getElementById('navContact').textContent = 'संपर्क';
+            document.getElementById('navLogin').innerHTML = '🔐 लॉगिन / साइन अप';
+
+            document.getElementById('quickBookingTitle').innerHTML = '⚡ झटपट बुकिंग';
+            document.getElementById('newMoviesTitle').innerHTML = '🎬 नई फिल्में';
+            document.getElementById('citiesTitle').innerHTML = '🏙️ लोकप्रिय शहर';
+            document.getElementById('viewAllLink').innerHTML = 'सभी देखें →';
+            document.getElementById('searchBtn').innerHTML = '🔍 सीट खोजें';
+
+            document.getElementById('footerAbout').innerHTML = '📌 हमारे बारे में';
+            document.getElementById('footerAboutText').innerHTML = 'CineBook महाराष्ट्र की सबसे बड़ी ऑनलाइन टिकट बुकिंग सिस्टम है। १० लाख+ ग्राहक, ५००+ सिनेमा।';
+            document.getElementById('footerQuickLinks').innerHTML = '🔗 त्वरित लिंक';
+            document.getElementById('footerSupport').innerHTML = '🆘 सहायता';
+            document.getElementById('footerDownload').innerHTML = '📱 ऐप डाउनलोड करें';
+            document.getElementById('copyright').innerHTML = '© २०२४ CineBook. सर्वाधिकार सुरक्षित। महाराष्ट्र, भारत | ❤️ से बनाया';
+
+            document.getElementById('linkAbout').innerHTML = '📌 हमारे बारे में';
+            document.getElementById('linkContact').innerHTML = '📞 संपर्क करें';
+            document.getElementById('linkTerms').innerHTML = '📜 नियम व शर्तें';
+            document.getElementById('linkPrivacy').innerHTML = '🔒 गोपनीयता नीति';
+            document.getElementById('faqLink').innerHTML = '❓ FAQ';
+            document.getElementById('supportLink').innerHTML = '👥 ग्राहक सेवा';
+            document.getElementById('feedbackLink').innerHTML = '💬 प्रतिक्रिया';
+            document.getElementById('linkCareer').innerHTML = '💼 करिअर';
+            document.getElementById('reportLink').innerHTML = '⚠️ समस्या रिपोर्ट करें';
+
+            document.getElementById('trending1').innerHTML = '🔥 ट्रेंडिंग';
+            
+            updateSelectOptions('hindi');
+        }
+
+        // इंग्लिश कंटेंट शो करा
+        function showEnglishContent() {
+            document.querySelectorAll('.marathi-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.hindi-content').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.english-content').forEach(el => el.style.display = 'block');
+
+            document.getElementById('navHome').textContent = 'Home';
+            document.getElementById('navMovies').textContent = 'Movies';
+            document.getElementById('navOffers').textContent = 'Offers';
+            document.getElementById('navContact').textContent = 'Contact';
+            document.getElementById('navLogin').innerHTML = '🔐 Login / Sign Up';
+
+            document.getElementById('quickBookingTitle').innerHTML = '⚡ Quick Booking';
+            document.getElementById('newMoviesTitle').innerHTML = '🎬 New Movies';
+            document.getElementById('citiesTitle').innerHTML = '🏙️ Popular Cities';
+            document.getElementById('viewAllLink').innerHTML = 'View All →';
+            document.getElementById('searchBtn').innerHTML = '🔍 Find Seats';
+
+            document.getElementById('footerAbout').innerHTML = '📌 About Us';
+            document.getElementById('footerAboutText').innerHTML = 'CineBook is Maharashtra\'s largest online ticket booking system. 10M+ Customers, 500+ Cinemas.';
+            document.getElementById('footerQuickLinks').innerHTML = '🔗 Quick Links';
+            document.getElementById('footerSupport').innerHTML = '🆘 Support';
+            document.getElementById('footerDownload').innerHTML = '📱 Download App';
+            document.getElementById('copyright').innerHTML = '© 2024 CineBook. All rights reserved. Maharashtra, India | Made with ❤️';
+
+            document.getElementById('linkAbout').innerHTML = '📌 About Us';
+            document.getElementById('linkContact').innerHTML = '📞 Contact Us';
+            document.getElementById('linkTerms').innerHTML = '📜 Terms & Conditions';
+            document.getElementById('linkPrivacy').innerHTML = '🔒 Privacy Policy';
+            document.getElementById('faqLink').innerHTML = '❓ FAQ';
+            document.getElementById('supportLink').innerHTML = '👥 Customer Support';
+            document.getElementById('feedbackLink').innerHTML = '💬 Feedback';
+            document.getElementById('linkCareer').innerHTML = '💼 Career';
+            document.getElementById('reportLink').innerHTML = '⚠️ Report Issue';
+
+            document.getElementById('trending1').innerHTML = '🔥 TRENDING';
+            
+            updateSelectOptions('english');
+        }
+
+        // सिलेक्ट ऑप्शन्स अपडेट करा
+        function updateSelectOptions(lang) {
+            const movieSelect = document.getElementById('movieSelect');
+            const citySelect = document.getElementById('citySelect');
+
+            if (lang === 'marathi') {
+                movieSelect.options[0].text = 'जवान २';
+                movieSelect.options[1].text = 'पुष्पा २';
+                movieSelect.options[2].text = 'सिंघम अगेन';
+                
+                citySelect.options[0].text = 'मुंबई';
+                citySelect.options[1].text = 'पुणे';
+                citySelect.options[2].text = 'नागपूर';
+                citySelect.options[3].text = 'दिल्ली';
+            } else if (lang === 'hindi') {
+                movieSelect.options[0].text = 'जवान २';
+                movieSelect.options[1].text = 'पुष्पा २';
+                movieSelect.options[2].text = 'सिंघम अगेन';
+                
+                citySelect.options[0].text = 'मुंबई';
+                citySelect.options[1].text = 'पुणे';
+                citySelect.options[2].text = 'नागपुर';
+                citySelect.options[3].text = 'दिल्ली';
+            } else {
+                movieSelect.options[0].text = 'Jawan 2';
+                movieSelect.options[1].text = 'Pushpa 2';
+                movieSelect.options[2].text = 'Singham Again';
+                
+                citySelect.options[0].text = 'Mumbai';
+                citySelect.options[1].text = 'Pune';
+                citySelect.options[2].text = 'Nagpur';
+                citySelect.options[3].text = 'Delhi';
+            }
+        }
+
+        // सेव्ह केलेली भाषा लोड करा
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'marathi';
+            changeLanguage(savedLang);
+            
+            // आजची तारीख सेट करा
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('dateSelect').value = today;
+        };
+
+        // सर्च बटन क्लिक
+        document.getElementById('searchBtn').onclick = function() {
+            const movie = document.getElementById('movieSelect').value;
+            const city = document.getElementById('citySelect').value;
+            const date = document.getElementById('dateSelect').value;
+            
+            alert(`🎉 Searching for ${movie} in ${city} on ${date}`);
+        };
+
+        // स्क्रोल अॅनिमेशन
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.8)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        // सर्व लिंक्ससाठी क्लिक इव्हेंट
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('🚧 हे पेज लवकरच उपलब्ध होईल!');
+            });
+        });
+    </script>
+</body>
+</html>

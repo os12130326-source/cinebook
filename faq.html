@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - वारंवार विचारले जाणारे प्रश्न | FAQ</title>
+    <!-- गूगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <!-- फॉन्ट अवेसम -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* प्रीमियम बॅकग्राउंड */
+        .premium-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) blur(5px);
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(102,126,234,0.4) 0%, rgba(118,75,162,0.6) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* नेव्हिगेशन बार */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            color: gold;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,215,0,0.2);
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: gold;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: gold;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: gold;
+            color: #333;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px gold;
+        }
+
+        /* हेडर */
+        .faq-header {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .faq-header h1 {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            animation: titleGlow 3s infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255,215,0,0.8)); }
+        }
+
+        .faq-header p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        /* FAQ कंटेनर */
+        .faq-container {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        /* कॅटेगरी फिल्टर */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            border: 2px solid rgba(255,215,0,0.3);
+            font-size: 0.95rem;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: gold;
+            color: #333;
+            border-color: white;
+            box-shadow: 0 0 20px gold;
+            transform: translateY(-2px);
+        }
+
+        /* FAQ ग्रिड */
+        .faq-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* FAQ आयटम */
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255,215,0,0.2);
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item:hover {
+            border-color: gold;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .faq-question h3 {
+            font-size: 1.2rem;
+            color: gold;
+            font-weight: 600;
+        }
+
+        .faq-icon {
+            color: gold;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+        }
+
+        .faq-answer p {
+            padding: 1.5rem 2rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            border-top: 1px solid rgba(255,215,0,0.2);
+        }
+
+        /* सर्च बार */
+        .search-section {
+            max-width: 600px;
+            margin: 2rem auto 3rem;
+            padding: 0 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.3);
+            border-radius: 60px;
+            padding: 0.3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-box button {
+            background: gold;
+            border: none;
+            color: #333;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 0.3rem;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(255,215,0,0.4);
+        }
+
+        /* स्टिल नोट फाउंड */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(255,255,255,0.03);
+            border-radius: 30px;
+            border: 2px solid rgba(255,215,0,0.2);
+        }
+
+        .no-results i {
+            font-size: 4rem;
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .no-results h3 {
+            font-size: 1.5rem;
+            color: gold;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* कॉन्टॅक्ट सीटीए */
+        .contact-cta {
+            text-align: center;
+            margin: 4rem auto;
+            padding: 2rem;
+            max-width: 800px;
+            background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
+            border-radius: 40px;
+            border: 2px solid gold;
+        }
+
+        .contact-cta h3 {
+            font-size: 1.8rem;
+            color: gold;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: gold;
+            color: #333;
+            text-decoration: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+        }
+
+        /* फूटर */
+        footer {
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: gold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-section ul li a:hover {
+            color: gold;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,215,0,0.2);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+            
+            .faq-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+            
+            .faq-question {
+                padding: 1.2rem;
+            }
+            
+            .faq-answer p {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-bg">
+        <video class="bg-video" autoplay muted loop>
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=0ca8e1e3b4cac45f1d1e7a3e7e3f3e3e3e3e3e3e&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <!-- नेव्हिगेशन बार -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-film"></i> CineBook
+            <span>FAQ</span>
+        </div>
+
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('marathi')">🇮🇳 मराठी</button>
+            <button class="lang-btn" onclick="changeLanguage('hindi')">🇮🇳 हिंदी</button>
+            <button class="lang-btn" onclick="changeLanguage('english')">🇬🇧 English</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> होम</a>
+            <a href="movie.html"><i class="fas fa-film"></i> चित्रपट</a>
+            <a href="offers.html"><i class="fas fa-tags"></i> ऑफर्स</a>
+            <a href="contact.html"><i class="fas fa-phone"></i> संपर्क</a>
+            <a href="#" class="active"><i class="fas fa-question-circle"></i> FAQ</a>
+        </div>
+    </nav>
+
+    <!-- हेडर -->
+    <div class="faq-header">
+        <h1 id="mainTitle">📌 वारंवार विचारले जाणारे प्रश्न</h1>
+        <p id="mainSubtitle">तुमच्या प्रश्नांची उत्तरे येथे मिळतील. अजून प्रश्न असल्यास आम्हाला संपर्क करा.</p>
+    </div>
+
+    <!-- सर्च बार -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="प्रश्न शोधा..." onkeyup="searchFAQ()">
+            <button onclick="searchFAQ()"><i class="fas fa-search"></i> शोधा</button>
+        </div>
+    </div>
+
+    <!-- कॅटेगरी फिल्टर -->
+    <div class="category-filter">
+        <button class="category-btn active" onclick="filterCategory('all')">सर्व</button>
+        <button class="category-btn" onclick="filterCategory('booking')">बुकिंग</button>
+        <button class="category-btn" onclick="filterCategory('payment')">पेमेंट</button>
+        <button class="category-btn" onclick="filterCategory('cancellation')">रद्द करणे</button>
+        <button class="category-btn" onclick="filterCategory('account')">खाते</button>
+        <button class="category-btn" onclick="filterCategory('offers')">ऑफर्स</button>
+    </div>
+
+    <!-- FAQ कंटेनर -->
+    <div class="faq-container" id="faqContainer">
+        <div class="faq-grid" id="faqGrid">
+            <!-- FAQ 1 - बुकिंग -->
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>📌 मी ऑनलाइन तिकीट कसे बुक करू शकतो?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>होम पेजवर तुमचा आवडता चित्रपट निवडा, सीट निवडा, पेमेंट करा आणि तिकीट बुक करा. तुम्हाला ईमेल आणि SMS वर तिकीट मिळेल.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 - पेमेंट -->
+            <div class="faq-item" data-category="payment">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>💳 कोणते पेमेंट पर्याय उपलब्ध आहेत?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>क्रेडिट कार्ड, डेबिट कार्ड, UPI (गूगल पे, फोनपे, पेटीएम), नेट बँकिंग आणि वॉलेटद्वारे पेमेंट करू शकता.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 - रद्द करणे -->
+            <div class="faq-item" data-category="cancellation">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>❌ मी माझं बुकिंग कसं कॅन्सल करू शकतो?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>माय बुकिंग सेक्शनमध्ये जाऊन तुम्ही शोच्या २ तास आधीपर्यंत बुकिंग कॅन्सल करू शकता. रिफंड ५-७ दिवसांत खात्यात जमा होईल.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 - रिफंड -->
+            <div class="faq-item" data-category="cancellation">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>💰 रिफंड किती दिवसांत मिळेल?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>कॅन्सल केल्यानंतर रिफंड ५-७ कामकाजी दिवसांत तुमच्या मूळ पेमेंट स्रोतावर परत केला जातो.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 5 - सीट निवड -->
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>🎫 मी आवडीच्या सीट्स निवडू शकतो का?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>होय, सीट निवडताना तुम्ही तुमच्या आवडीच्या सीट्स निवडू शकता. उपलब्ध सीट्स हिरव्या रंगात दाखवल्या जातात.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 6 - ऑफर -->
+            <div class="faq-item" data-category="offers">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>🏷️ ऑफर कोड कसे वापरायचे?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>पेमेंट पेजवर 'ऑफर कोड' बॉक्समध्ये कोड टाका. सूट आपोआप लागू होईल. एका वेळी फक्त एकच ऑफर वापरता येईल.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 7 - अकाउंट -->
+            <div class="faq-item" data-category="account">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>👤 नवीन खाते कसे तयार करू?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>वरच्या उजव्या कोपऱ्यात 'लॉगिन / साइन अप' वर क्लिक करा. ईमेल, मोबाईल नंबर टाकून साइन अप करा.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 8 - पासवर्ड -->
+            <div class="faq-item" data-category="account">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>🔑 पासवर्ड विसरलात?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>लॉगिन पेजवर 'पासवर्ड विसरलात?' वर क्लिक करा. ईमेल टाका, पासवर्ड रीसेट लिंक पाठवली जाईल.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 9 - ग्रुप बुकिंग -->
+            <div class="faq-item" data-category="booking">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>👥 एकाच वेळी किती तिकीटे बुक करू शकतो?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>तुम्ही एका बुकिंगमध्ये जास्तीत जास्त ६ तिकीटे बुक करू शकता. ग्रुप बुकिंगसाठी कृपया ग्राहक सेवेशी संपर्क साधा.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 10 - पेमेंट प्रॉब्लेम -->
+            <div class="faq-item" data-category="payment">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>⚠️ पेमेंट झालं पण तिकीट नाही आलं?</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>कृपया २४ तास प्रतीक्षा करा. तरीही तिकीट न मिळाल्यास आमच्या ग्राहक सेवेशी संपर्क साधा. तुमचं पैसे परत मिळतील.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- नो रिझल्ट्स (हिडन बाय डिफॉल्ट) -->
+    <div class="no-results" id="noResults" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3>काहीही सापडले नाही</h3>
+        <p>तुमच्या शोधाशी जुळणारे प्रश्न नाहीत. कृपया वेगळे कीवर्ड वापरून पहा.</p>
+    </div>
+
+    <!-- कॉन्टॅक्ट सीटीए -->
+    <div class="contact-cta">
+        <h3>अजून प्रश्न आहेत?</h3>
+        <p>आमची ग्राहक सेवा २४/७ तुमच्या मदतीसाठी सज्ज आहे.</p>
+        <a href="contact.html" class="contact-btn">
+            <i class="fas fa-headset"></i> आम्हाला संपर्क करा
+        </a>
+    </div>
+
+    <!-- फूटर -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CineBook</h3>
+                <p>महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम.</p>
+            </div>
+            <div class="footer-section">
+                <h3>जलद दुवे</h3>
+                <ul>
+                    <li><a href="index.html">होम</a></li>
+                    <li><a href="movie.html">चित्रपट</a></li>
+                    <li><a href="offers.html">ऑफर्स</a></li>
+                    <li><a href="contact.html">संपर्क</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>मदत</h3>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">ग्राहक सेवा</a></li>
+                    <li><a href="#">अभिप्राय</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत
+        </div>
+    </footer>
+
+    <!-- पार्टिकल्स -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // पार्टिकल्स इनिशियलाइज
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 60, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffd700' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.3, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: false },
+                move: { enable: true, speed: 1, direction: 'none', random: true }
+            }
+        });
+
+        // FAQ टॉगल
+        function toggleFAQ(element) {
+            const faqItem = element.closest('.faq-item');
+            faqItem.classList.toggle('active');
+        }
+
+        // कॅटेगरी फिल्टर
+        function filterCategory(category) {
+            const items = document.querySelectorAll('.faq-item');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // सर्च फंक्शन
+        function searchFAQ() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const items = document.querySelectorAll('.faq-item');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+            
+            items.forEach(item => {
+                const question = item.querySelector('.faq-question h3').innerText.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').innerText.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        // भाषा बदल (सिम्पल व्हर्जन)
+        function changeLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const titles = {
+                marathi: {
+                    main: "📌 वारंवार विचारले जाणारे प्रश्न",
+                    sub: "तुमच्या प्रश्नांची उत्तरे येथे मिळतील. अजून प्रश्न असल्यास आम्हाला संपर्क करा."
+                },
+                hindi: {
+                    main: "📌 अक्सर पूछे जाने वाले प्रश्न",
+                    sub: "आपके सवालों के जवाब यहां मिलेंगे। और प्रश्न होने पर हमसे संपर्क करें।"
+                },
+                english: {
+                    main: "📌 Frequently Asked Questions",
+                    sub: "Find answers to your questions here. Contact us for more queries."
+                }
+            };
+            
+            document.getElementById('mainTitle').innerText = titles[lang].main;
+            document.getElementById('mainSubtitle').innerText = titles[lang].sub;
+        }
+    </script>
+</body>
+</html>

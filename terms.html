@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - अटी व शर्ती | Terms & Conditions</title>
+    <!-- गूगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- फॉन्ट अवेसम -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* बॅकग्राउंड */
+        .premium-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) blur(5px);
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(102,126,234,0.4) 0%, rgba(118,75,162,0.6) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* नेव्हिगेशन */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            color: gold;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: gold;
+        }
+
+        /* हेडर */
+        .page-header {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* कंटेनर */
+        .terms-container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* कार्ड */
+        .terms-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            margin-bottom: 2rem;
+        }
+
+        .terms-card:hover {
+            border-color: gold;
+            box-shadow: 0 20px 40px rgba(255,215,0,0.1);
+        }
+
+        .last-updated {
+            text-align: right;
+            color: gold;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        /* सेक्शन */
+        .terms-section {
+            margin-bottom: 2rem;
+        }
+
+        .terms-section h2 {
+            color: gold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terms-section h2 i {
+            font-size: 1.3rem;
+        }
+
+        .terms-section p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .terms-section ul {
+            list-style: none;
+            padding-left: 2rem;
+        }
+
+        .terms-section ul li {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terms-section ul li i {
+            color: gold;
+            font-size: 0.8rem;
+        }
+
+        .highlight {
+            color: gold;
+            font-weight: 600;
+        }
+
+        /* फूटर */
+        footer {
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid rgba(255,215,0,0.3);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover,
+        .footer-links a.active {
+            color: gold;
+        }
+
+        .copyright {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .terms-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="premium-bg">
+        <video class="bg-video" autoplay muted loop>
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=0ca8e1e3b4cac45f1d1e7a3e7e3f3e3e3e3e3e3e&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <div id="particles-js"></div>
+
+    <!-- नेव्हिगेशन -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-film"></i> CineBook
+            <span>TERMS</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> होम</a>
+            <a href="movie.html"><i class="fas fa-film"></i> चित्रपट</a>
+            <a href="offers.html"><i class="fas fa-tags"></i> ऑफर्स</a>
+            <a href="contact.html"><i class="fas fa-phone"></i> संपर्क</a>
+            <a href="#" class="active"><i class="fas fa-file-contract"></i> अटी व शर्ती</a>
+        </div>
+    </nav>
+
+    <!-- हेडर -->
+    <div class="page-header">
+        <h1>📜 अटी व शर्ती</h1>
+        <p>Terms & Conditions</p>
+    </div>
+
+    <!-- मुख्य कंटेनर -->
+    <div class="terms-container">
+        <div class="terms-card">
+            <div class="last-updated">
+                <i class="fas fa-calendar-alt"></i> शेवटचा बदल: १ मार्च २०२४
+            </div>
+
+            <!-- करार -->
+            <div class="terms-section">
+                <h2><i class="fas fa-handshake"></i> १. कराराची मान्यता</h2>
+                <p>CineBook वेबसाइट किंवा अॅप वापरून तुम्ही या सर्व अटी व शर्तींना सहमती दर्शविता. जर तुम्ही या अटींशी सहमत नसाल, तर कृपया आमची सेवा वापरू नका.</p>
+            </div>
+
+            <!-- बुकिंग नियम -->
+            <div class="terms-section">
+                <h2><i class="fas fa-ticket-alt"></i> २. बुकिंग नियम</h2>
+                <ul>
+                    <li><i class="fas fa-circle"></i> तिकीट बुकिंग हे अंतिम आणि बंधनकारक आहे.</li>
+                    <li><i class="fas fa-circle"></i> एका बुकिंगमध्ये जास्तीत जास्त ६ तिकीटे बुक करता येतात.</li>
+                    <li><i class="fas fa-circle"></i> बुकिंगची पुष्टी ईमेल आणि SMS द्वारे केली जाते.</li>
+                    <li><i class="fas fa-circle"></i> चुकीची माहिती दिल्यास बुकिंग रद्द केली जाऊ शकते.</li>
+                </ul>
+            </div>
+
+            <!-- पेमेंट -->
+            <div class="terms-section">
+                <h2><i class="fas fa-credit-card"></i> ३. पेमेंट अटी</h2>
+                <ul>
+                    <li><i class="fas fa-circle"></i> सर्व पेमेंट भारतीय रुपयांमध्ये केले जातात.</li>
+                    <li><i class="fas fa-circle"></i> आम्ही क्रेडिट/डेबिट कार्ड, UPI, नेट बँकिंग स्वीकारतो.</li>
+                    <li><i class="fas fa-circle"></i> पेमेंट यशस्वी झाल्यानंतरच तिकीट बुक केले जाते.</li>
+                    <li><i class="fas fa-circle"></i> कोणतेही अतिरिक्त शुल्क लागू असल्यास ते आधी दाखवले जाते.</li>
+                </ul>
+            </div>
+
+            <!-- रद्द करणे आणि रिफंड -->
+            <div class="terms-section">
+                <h2><i class="fas fa-undo-alt"></i> ४. रद्द करणे आणि रिफंड</h2>
+                <ul>
+                    <li><i class="fas fa-circle"></i> शोच्या २ तास आधीपर्यंत बुकिंग रद्द करता येते.</li>
+                    <li><i class="fas fa-circle"></i> रद्द केल्यानंतर <span class="highlight">७५%</span> रक्कम परत केली जाते.</li>
+                    <li><i class="fas fa-circle"></i> रिफंड ५-७ कामकाजी दिवसांत खात्यात जमा होतो.</li>
+                    <li><i class="fas fa-circle"></i> सुरु झालेल्या शोसाठी रिफंड मिळत नाही.</li>
+                </ul>
+            </div>
+
+            <!-- ऑफर आणि सूट -->
+            <div class="terms-section">
+                <h2><i class="fas fa-tags"></i> ५. ऑफर आणि सूट</h2>
+                <ul>
+                    <li><i class="fas fa-circle"></i> ऑफर फक्त नमूद केलेल्या कालावधीतच वैध आहेत.</li>
+                    <li><i class="fas fa-circle"></i> एका बुकिंगमध्ये फक्त एकच ऑफर वापरता येते.</li>
+                    <li><i class="fas fa-circle"></i> ऑफर इतर सवलतींसह एकत्र करता येत नाहीत.</li>
+                    <li><i class="fas fa-circle"></i> फसवणूक आढळल्यास ऑफर रद्द केली जाऊ शकते.</li>
+                </ul>
+            </div>
+
+            <!-- जबाबदारी -->
+            <div class="terms-section">
+                <h2><i class="fas fa-shield-alt"></i> ६. जबाबदारी मर्यादा</h2>
+                <p>CineBook कोणत्याही अप्रत्यक्ष नुकसानीसाठी जबाबदार राहणार नाही. आमची जास्तीत जास्त जबाबदारी तुमच्या तिकीटाच्या किंमतीपर्यंत मर्यादित आहे.</p>
+            </div>
+
+            <!-- खाते -->
+            <div class="terms-section">
+                <h2><i class="fas fa-user-circle"></i> ७. वापरकर्ता खाते</h2>
+                <ul>
+                    <li><i class="fas fa-circle"></i> तुमच्या खात्याची सुरक्षितता तुमची जबाबदारी आहे.</li>
+                    <li><i class="fas fa-circle"></i> चुकीची माहिती दिल्यास खाते ब्लॉक केले जाऊ शकते.</li>
+                    <li><i class="fas fa-circle"></i> एकाच वेळी अनेक खाती उघडण्यास मनाई आहे.</li>
+                </ul>
+            </div>
+
+            <!-- कॉपीराइट -->
+            <div class="terms-section">
+                <h2><i class="fas fa-copyright"></i> ८. बौद्धिक संपदा</h2>
+                <p>वेबसाइटवरील सर्व सामग्री (लोगो, डिझाइन, टेक्स्ट) CineBook ची मालमत्ता आहे. कोणत्याही सामग्रीची कॉपी करण्यास मनाई आहे.</p>
+            </div>
+
+            <!-- धोरणात बदल -->
+            <div class="terms-section">
+                <h2><i class="fas fa-edit"></i> ९. अटींमध्ये बदल</h2>
+                <p>आम्ही या अटी व शर्ती कधीही बदलू शकतो. बदल केल्यानंतर साइट वापरणे म्हणजे नवीन अटींशी सहमत असणे समजले जाईल.</p>
+            </div>
+
+            <!-- संपर्क -->
+            <div class="terms-section">
+                <h2><i class="fas fa-envelope"></i> १०. संपर्क</h2>
+                <p>कोणत्याही प्रश्नांसाठी आमच्याशी संपर्क साधा:</p>
+                <ul>
+                    <li><i class="fas fa-circle"></i> ईमेल: <span class="highlight">legal@cinebook.com</span></li>
+                    <li><i class="fas fa-circle"></i> फोन: <span class="highlight">1800-123-4567</span></li>
+                    <li><i class="fas fa-circle"></i> पत्ता: CineBook ऑफिस, ५वा मजला, फिनिक्स मॉल, पुणे</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- फूटर -->
+    <footer>
+        <div class="footer-links">
+            <a href="index.html">होम</a>
+            <a href="about.html">आमच्याबद्दल</a>
+            <a href="#" class="active">अटी व शर्ती</a>
+            <a href="privacy.html">गोपनीयता</a>
+            <a href="contact.html">संपर्क</a>
+        </div>
+        <div class="copyright">
+            © २०२४ CineBook. सर्व हक्क राखीव.
+        </div>
+    </footer>
+
+    <!-- पार्टिकल्स -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 40, density: { enable: true } },
+                color: { value: '#ffd700' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.2 },
+                size: { value: 3 },
+                move: { enable: true, speed: 0.5 }
+            }
+        });
+    </script>
+</body>
+</html>

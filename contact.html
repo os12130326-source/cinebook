@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBook - संपर्क करा | Contact Us</title>
+    <!-- गूगल फॉन्ट्स -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&family=Dancing+Script:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- फॉन्ट अवेसम for more icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* प्रीमियम 3D बॅकग्राउंड */
+        .premium-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-video {
+            position: absolute;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) blur(5px);
+            transform: scale(1.1);
+        }
+
+        .bg-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(102,126,234,0.4) 0%, rgba(118,75,162,0.6) 50%, rgba(0,0,0,0.8) 100%);
+            z-index: -1;
+        }
+
+        /* 3D पार्टिकल्स */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* नेव्हिगेशन बार */
+        .navbar {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,215,0,0.3);
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 0 0 20px rgba(255,215,0,0.5);
+            color: gold;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 20px rgba(255,215,0,0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255,215,0,0.8); }
+        }
+
+        /* भाषा निवडक */
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            padding: 0.5rem;
+            border-radius: 50px;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            background: transparent;
+            color: white;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,215,0,0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .lang-btn:hover::before {
+            width: 150px;
+            height: 150px;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: gold;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px gold;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: gold;
+            transform: translateY(-2px);
+            text-shadow: 0 0 10px gold;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .cart-icon:hover {
+            color: gold;
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: gold;
+            color: #333;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 0 15px gold;
+            animation: countPulse 2s infinite;
+        }
+
+        @keyframes countPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* हेडर सेक्शन */
+        .contact-header {
+            text-align: center;
+            padding: 4rem 1rem;
+            position: relative;
+        }
+
+        .contact-header h1 {
+            font-size: 4.5rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold, #ff6b6b, #667eea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255,215,0,0.5);
+            animation: titleGlow 3s infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.5)); }
+            50% { filter: drop-shadow(0 0 50px rgba(255,215,0,0.8)); }
+        }
+
+        .contact-header p {
+            font-size: 1.4rem;
+            color: rgba(255,255,255,0.9);
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.3);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            backdrop-filter: blur(10px);
+            display: inline-block;
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        /* कॉन्टॅक्ट इन्फो सेक्शन */
+        .contact-info-section {
+            max-width: 1500px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.6s ease-out;
+        }
+
+        .info-card:hover {
+            transform: translateY(-15px);
+            border-color: gold;
+            box-shadow: 0 30px 50px rgba(255,215,0,0.2);
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,215,0,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, gold, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+            color: #333;
+            border: 4px solid white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: iconPulse 2s infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .info-card h3 {
+            font-size: 2rem;
+            color: gold;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .info-card p {
+            font-size: 1.2rem;
+            color: rgba(255,255,255,0.9);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card .small-text {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .info-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: gold;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .info-link:hover {
+            border-bottom-color: gold;
+            transform: translateY(-2px);
+        }
+
+        /* कॉन्टॅक्ट फॉर्म आणि मॅप सेक्शन */
+        .contact-form-section {
+            max-width: 1500px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        /* फॉर्म कार्ड */
+        .form-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 3rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+        }
+
+        .form-card:hover {
+            border-color: gold;
+            box-shadow: 0 30px 50px rgba(255,215,0,0.2);
+        }
+
+        .form-title {
+            font-size: 2.5rem;
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: gold;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            z-index: 1;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 60px;
+            font-size: 1.1rem;
+            color: white;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group textarea {
+            padding: 1.2rem 1.2rem 1.2rem 3rem;
+            border-radius: 30px;
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: gold;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 30px rgba(255,215,0,0.3);
+            transform: scale(1.02);
+        }
+
+        .form-group input:focus + i,
+        .form-group select:focus + i,
+        .form-group textarea:focus + i {
+            color: #ffd700;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, gold, #ffd700);
+            color: #333;
+            border: none;
+            padding: 1.5rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.4);
+        }
+
+        .submit-btn i {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .submit-btn:hover i {
+            transform: translateX(10px);
+        }
+
+        /* मॅप कार्ड */
+        .map-card {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 2rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .map-card:hover {
+            border-color: gold;
+            box-shadow: 0 30px 50px rgba(255,215,0,0.2);
+        }
+
+        .map-title {
+            font-size: 2rem;
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-container {
+            flex: 1;
+            min-height: 400px;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 3px solid rgba(255,215,0,0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .business-hours {
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .business-hours h4 {
+            color: gold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,215,0,0.1);
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .hours-time {
+            color: gold;
+            font-weight: 600;
+        }
+
+        /* FAQ सेक्शन */
+        .faq-section {
+            max-width: 1500px;
+            margin: 5rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fff, gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 3rem;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            border: 2px solid rgba(255,215,0,0.2);
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .faq-item:hover {
+            border-color: gold;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255,215,0,0.2);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question h3 {
+            font-size: 1.3rem;
+            color: gold;
+            margin: 0;
+        }
+
+        .faq-question i {
+            color: gold;
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            margin-top: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            margin-top: 1rem;
+        }
+
+        .faq-answer p {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+        }
+
+        /* सोशल मीडिया सेक्शन */
+        .social-section {
+            max-width: 1500px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .social-section h2 {
+            font-size: 2.5rem;
+            color: gold;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+        }
+
+        .social-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-item {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            text-decoration: none;
+            border: 3px solid rgba(255,215,0,0.3);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.3), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .social-item:hover::before {
+            width: 150px;
+            height: 150px;
+        }
+
+        .social-item:hover {
+            color: gold;
+            transform: translateY(-10px) scale(1.2);
+            border-color: gold;
+            box-shadow: 0 20px 40px rgba(255,215,0,0.3);
+        }
+
+        /* फूटर */
+        footer {
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 4rem 2rem 2rem;
+            margin-top: 5rem;
+            border-top: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-section h3 {
+            color: gold;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            display: inline-block;
+        }
+
+        .footer-section ul li a:hover {
+            color: gold;
+            transform: translateX(10px);
+            text-shadow: 0 0 10px gold;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            transition: all 0.4s;
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            border: 2px solid gold;
+        }
+
+        .social-links a:hover {
+            color: gold;
+            transform: translateY(-8px) scale(1.1);
+            background: rgba(255,215,0,0.2);
+            box-shadow: 0 0 30px gold;
+        }
+
+        .app-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .app-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid gold;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            font-weight: 600;
+        }
+
+        .app-btn:hover {
+            background: gold;
+            color: #333;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255,215,0,0.4);
+        }
+
+        .app-btn i {
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255,215,0,0.2);
+            color: rgba(255,255,255,0.7);
+            font-size: 1.1rem;
+        }
+
+        /* रिस्पॉन्सिव्ह डिझाइन */
+        @media (max-width: 1200px) {
+            .contact-header h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+
+            .contact-header h1 {
+                font-size: 2.8rem;
+            }
+
+            .contact-header p {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .language-selector {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .lang-btn {
+                padding: 0.4rem 1rem;
+                font-size: 0.8rem;
+            }
+
+            .contact-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 2rem;
+            }
+
+            .map-container {
+                min-height: 300px;
+            }
+
+            .social-item {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contact-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .contact-header p {
+                font-size: 1rem;
+            }
+
+            .info-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+
+            .form-title {
+                font-size: 2rem;
+            }
+
+            .faq-item {
+                padding: 1.5rem;
+            }
+        }
+
+        /* स्क्रोलबार */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, gold, #ffd700);
+            border-radius: 10px;
+            border: 2px solid rgba(0,0,0,0.3);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ffd700, gold);
+            box-shadow: 0 0 20px gold;
+        }
+
+        /* अॅनिमेशन */
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* सक्सेस मेसेज */
+        .success-message {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 1rem;
+            border-radius: 60px;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message i {
+            margin-right: 0.5rem;
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+    <!-- प्रीमियम 3D बॅकग्राउंड -->
+    <div class="premium-bg">
+        <video class="bg-video" autoplay muted loop>
+            <source src="https://player.vimeo.com/external/370331493.sd.mp4?s=0ca8e1e3b4cac45f1d1e7a3e7e3f3e3e3e3e3e3e&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+        <div class="bg-overlay"></div>
+    </div>
+
+    <!-- पार्टिकल्स कंटेनर -->
+    <div id="particles-js"></div>
+
+    <!-- नेव्हिगेशन बार -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-film"></i> CineBook
+            <span class="live-badge">LIVE</span>
+        </div>
+
+        <!-- भाषा निवडक -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('marathi')" id="langMarathi">🇮🇳 मराठी</button>
+            <button class="lang-btn" onclick="changeLanguage('hindi')" id="langHindi">🇮🇳 हिंदी</button>
+            <button class="lang-btn" onclick="changeLanguage('english')" id="langEnglish">🇬🇧 English</button>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" id="navHome"><i class="fas fa-home"></i> <span class="nav-text">होम</span></a>
+            <a href="movie.html" id="navMovies"><i class="fas fa-film"></i> <span class="nav-text">चित्रपट</span></a>
+            <a href="offers.html" id="navOffers"><i class="fas fa-tags"></i> <span class="nav-text">ऑफर्स</span></a>
+            <a href="#" class="active" id="navContact"><i class="fas fa-phone"></i> <span class="nav-text">संपर्क</span></a>
+            <div class="cart-icon" onclick="viewCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- हेडर सेक्शन -->
+    <div class="contact-header">
+        <h1 id="mainTitle">📞 संपर्क करा</h1>
+        <p id="mainSubtitle">तुमच्या प्रश्नांसाठी, सूचनांसाठी किंवा मदतीसाठी आम्ही २४/७ उपलब्ध आहोत</p>
+    </div>
+
+    <!-- कॉन्टॅक्ट इन्फो सेक्शन -->
+    <div class="contact-info-section">
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 id="addressTitle">पत्ता</h3>
+                <p id="addressLine1">CineBook ऑफिस, ५वा मजला</p>
+                <p id="addressLine2">फिनिक्स मॉल, कामगार नगर</p>
+                <p id="addressCity">पुणे, महाराष्ट्र - ४११००१</p>
+                <a href="#" class="info-link" id="directionLink"><i class="fas fa-directions"></i> <span>दिशा निर्देश</span></a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <h3 id="phoneTitle">फोन नंबर</h3>
+                <p>📞 <a href="tel:+918888888888" style="color: white; text-decoration: none;">+91 88888 88888</a></p>
+                <p>📞 <a href="tel:+919999999999" style="color: white; text-decoration: none;">+91 99999 99999</a></p>
+                <p class="small-text" id="phoneTiming">सकाळी ९ ते रात्री ९</p>
+                <a href="tel:+918888888888" class="info-link" id="callNowLink"><i class="fas fa-phone"></i> <span>आता कॉल करा</span></a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <h3 id="emailTitle">ईमेल</h3>
+                <p>📧 <a href="mailto:support@cinebook.com" style="color: white; text-decoration: none;">support@cinebook.com</a></p>
+                <p>📧 <a href="mailto:info@cinebook.com" style="color: white; text-decoration: none;">info@cinebook.com</a></p>
+                <p class="small-text" id="emailResponse">२४ तासांत उत्तर</p>
+                <a href="mailto:support@cinebook.com" class="info-link" id="emailLink"><i class="fas fa-envelope"></i> <span>ईमेल पाठवा</span></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- कॉन्टॅक्ट फॉर्म आणि मॅप सेक्शन -->
+    <div class="contact-form-section">
+        <div class="contact-grid">
+            <!-- फॉर्म कार्ड -->
+            <div class="form-card">
+                <h2 class="form-title" id="formTitle">आम्हाला मेसेज करा</h2>
+                
+                <form id="contactForm" onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="firstName" placeholder="नाव" required>
+                        </div>
+                        <div class="form-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="lastName" placeholder="आडनाव" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="ईमेल" required>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="phone" placeholder="मोबाईल नंबर" pattern="[0-9]{10}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fas fa-tag"></i>
+                        <select id="subject" required>
+                            <option value="" disabled selected>विषय निवडा</option>
+                            <option value="general">सामान्य माहिती</option>
+                            <option value="booking">बुकिंग संबंधित</option>
+                            <option value="payment">पेमेंट समस्या</option>
+                            <option value="offer">ऑफर संबंधित</option>
+                            <option value="feedback">अभिप्राय</option>
+                            <option value="complaint">तक्रार</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fas fa-comment"></i>
+                        <textarea id="message" rows="5" placeholder="तुमचा मेसेज" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span>मेसेज पाठवा</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle"></i> <span id="successText">तुमचा मेसेज यशस्वीरीत्या पाठवला गेला!</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- मॅप कार्ड -->
+            <div class="map-card">
+                <h2 class="map-title" id="mapTitle">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span id="mapTitleText">आमचं स्थान</span>
+                </h2>
+                
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.218905332134!2d73.856744314843!3d18.520430287403!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2c0f5e5e5e5e5%3A0x3e5e5e5e5e5e5e5e!2sPhoenix%20Mall%2C%20Pune!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <div class="business-hours">
+                    <h4><i class="fas fa-clock"></i> <span id="hoursTitle">व्यवसायाचे तास</span></h4>
+                    <div class="hours-item">
+                        <span class="hours-day" id="monFri">सोमवार - शुक्रवार</span>
+                        <span class="hours-time" id="monFriTime">सकाळी ९ ते रात्री ९</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day" id="saturday">शनिवार</span>
+                        <span class="hours-time" id="saturdayTime">सकाळी १० ते रात्री १०</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day" id="sunday">रविवार</span>
+                        <span class="hours-time" id="sundayTime">सकाळी ११ ते रात्री ८</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ सेक्शन -->
+    <div class="faq-section">
+        <h2 class="section-title" id="faqTitle">वारंवार विचारले जाणारे प्रश्न</h2>
+        <div class="faq-grid">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq1Q">मी माझं बुकिंग कसं कॅन्सल करू शकतो?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq1A">तुम्ही 'माय बुकिंग' सेक्शनमध्ये जाऊन तुमचं बुकिंग कॅन्सल करू शकता. शोच्या २ तास आधीपर्यंत कॅन्सल करण्याची सुविधा उपलब्ध आहे.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq2Q">रिफंड किती दिवसांत मिळेल?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq2A">कॅन्सल केल्यानंतर रिफंड ५-७ कामकाजी दिवसांत तुमच्या मूळ पेमेंट स्त्रोतावर परत केले जातात.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq3Q">मी एकाच वेळी किती तिकीटे बुक करू शकतो?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq3A">तुम्ही एका बुकिंगमध्ये जास्तीत जास्त ६ तिकीटे बुक करू शकता. ग्रुप बुकिंगसाठी कृपया आमच्या ग्राहक सेवेशी संपर्क साधा.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq4Q">ऑफर कोड कसे वापरायचे?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq4A">पेमेंट पेजवर 'ऑफर कोड' पर्याय आहे, तिथे तुम्ही कोड टाकू शकता. सूट आपोआप लागू होईल.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq5Q">मला कस्टमर केअरशी कसे संपर्क साधायचा?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq5A">तुम्ही आमच्या टोल-फ्री नंबरवर कॉल करू शकता किंवा वरील फॉर्मद्वारे मेसेज पाठवू शकता. आम्ही २४ तासांत उत्तर देऊ.</p>
+                </div>
+            </div>
+
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">
+                    <h3 id="faq6Q">पेमेंट पर्याय कोणकोणते आहेत?</h3>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p id="faq6A">आम्ही सर्व प्रमुख क्रेडिट/डेबिट कार्ड, UPI (गूगल पे, फोनपे, पेटीएम), नेट बँकिंग आणि वॉलेट स्वीकारतो.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- सोशल मीडिया सेक्शन -->
+    <div class="social-section">
+        <h2 id="socialTitle">आम्हाला फॉलो करा</h2>
+        <div class="social-grid">
+            <a href="#" class="social-item"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-item"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-item"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-item"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-item"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-item"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </div>
+
+    <!-- फूटर -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-info-circle"></i> <span id="footerAbout">आमच्याबद्दल</span></h3>
+                <p id="footerAboutText">CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-link"></i> <span id="footerQuickLinks">जलद दुवे</span></h3>
+                <ul>
+                    <li><a href="index.html" id="linkHome"><i class="fas fa-chevron-right"></i> <span>होम</span></a></li>
+                    <li><a href="movie.html" id="linkMovies"><i class="fas fa-chevron-right"></i> <span>चित्रपट</span></a></li>
+                    <li><a href="offers.html" id="linkOffers"><i class="fas fa-chevron-right"></i> <span>ऑफर्स</span></a></li>
+                    <li><a href="contact.html" id="linkContact"><i class="fas fa-chevron-right"></i> <span>संपर्क</span></a></li>
+                    <li><a href="carrier.html" id="linkCareer"><i class="fas fa-chevron-right"></i> <span>करिअर</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-headset"></i> <span id="footerSupport">मदत</span></h3>
+                <ul>
+                    <li><a href="faq.html" id="faqLink"><i class="fas fa-chevron-right"></i> <span>FAQ</span></a></li>
+                    <li><a href="support.html" id="supportLink"><i class="fas fa-chevron-right"></i> <span>ग्राहक सेवा</span></a></li>
+                    <li><a href="index.html" id="feedbackLink"><i class="fas fa-chevron-right"></i> <span>अभिप्राय</span></a></li>
+                    <li><a href="support.html" id="reportLink"><i class="fas fa-chevron-right"></i> <span>समस्या नोंदवा</span></a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3><i class="fas fa-download"></i> <span id="footerDownload">डाउनलोड अ‍ॅप</span></h3>
+                <p id="appText">गूगल प्ले स्टोअर आणि अ‍ॅप स्टोअरवर उपलब्ध</p>
+                <div class="app-buttons">
+                    <button class="app-btn" onclick="window.open('https://play.google.com')">
+                        <i class="fab fa-google-play"></i> <span id="googlePlay">गूगल प्ले</span>
+                    </button>
+                    <button class="app-btn" onclick="window.open('https://apple.com')">
+                        <i class="fab fa-apple"></i> <span id="appStore">अ‍ॅप स्टोअर</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="copyright" id="copyright">
+            © २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत | <i class="fas fa-heart" style="color: gold;"></i> ने बनवले
+        </div>
+    </footer>
+
+    <!-- पार्टिकल्स जेएस -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // पार्टिकल्स इनिशियलाइज
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 } },
+                color: { value: '#ffd700' },
+                shape: { type: 'circle' },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: { enable: true, distance: 150, color: '#ffd700', opacity: 0.2, width: 1 },
+                move: { enable: true, speed: 2, direction: 'none', random: true, straight: false, out_mode: 'out', bounce: false }
+            },
+            interactivity: {
+                detect_on: 'canvas',
+                events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+            },
+            retina_detect: true
+        });
+
+        // भाषा डेटा
+        const languageData = {
+            marathi: {
+                home: "होम",
+                movies: "चित्रपट",
+                offers: "ऑफर्स",
+                contact: "संपर्क",
+                mainTitle: "📞 संपर्क करा",
+                mainSubtitle: "तुमच्या प्रश्नांसाठी, सूचनांसाठी किंवा मदतीसाठी आम्ही २४/७ उपलब्ध आहोत",
+                
+                // कॉन्टॅक्ट इन्फो
+                addressTitle: "पत्ता",
+                addressLine1: "CineBook ऑफिस, ५वा मजला",
+                addressLine2: "फिनिक्स मॉल, कामगार नगर",
+                addressCity: "पुणे, महाराष्ट्र - ४११००१",
+                directionLink: "दिशा निर्देश",
+                
+                phoneTitle: "फोन नंबर",
+                phoneTiming: "सकाळी ९ ते रात्री ९",
+                callNowLink: "आता कॉल करा",
+                
+                emailTitle: "ईमेल",
+                emailResponse: "२४ तासांत उत्तर",
+                emailLink: "ईमेल पाठवा",
+                
+                // फॉर्म
+                formTitle: "आम्हाला मेसेज करा",
+                firstName: "नाव",
+                lastName: "आडनाव",
+                email: "ईमेल",
+                phone: "मोबाईल नंबर",
+                subject: "विषय निवडा",
+                subjectDefault: "विषय निवडा",
+                subjectGeneral: "सामान्य माहिती",
+                subjectBooking: "बुकिंग संबंधित",
+                subjectPayment: "पेमेंट समस्या",
+                subjectOffer: "ऑफर संबंधित",
+                subjectFeedback: "अभिप्राय",
+                subjectComplaint: "तक्रार",
+                message: "तुमचा मेसेज",
+                submitBtn: "मेसेज पाठवा",
+                successText: "तुमचा मेसेज यशस्वीरीत्या पाठवला गेला!",
+                
+                // मॅप
+                mapTitle: "आमचं स्थान",
+                hoursTitle: "व्यवसायाचे तास",
+                monFri: "सोमवार - शुक्रवार",
+                monFriTime: "सकाळी ९ ते रात्री ९",
+                saturday: "शनिवार",
+                saturdayTime: "सकाळी १० ते रात्री १०",
+                sunday: "रविवार",
+                sundayTime: "सकाळी ११ ते रात्री ८",
+                
+                // FAQ
+                faqTitle: "वारंवार विचारले जाणारे प्रश्न",
+                faq1Q: "मी माझं बुकिंग कसं कॅन्सल करू शकतो?",
+                faq1A: "तुम्ही 'माय बुकिंग' सेक्शनमध्ये जाऊन तुमचं बुकिंग कॅन्सल करू शकता. शोच्या २ तास आधीपर्यंत कॅन्सल करण्याची सुविधा उपलब्ध आहे.",
+                faq2Q: "रिफंड किती दिवसांत मिळेल?",
+                faq2A: "कॅन्सल केल्यानंतर रिफंड ५-७ कामकाजी दिवसांत तुमच्या मूळ पेमेंट स्त्रोतावर परत केले जातात.",
+                faq3Q: "मी एकाच वेळी किती तिकीटे बुक करू शकतो?",
+                faq3A: "तुम्ही एका बुकिंगमध्ये जास्तीत जास्त ६ तिकीटे बुक करू शकता. ग्रुप बुकिंगसाठी कृपया आमच्या ग्राहक सेवेशी संपर्क साधा.",
+                faq4Q: "ऑफर कोड कसे वापरायचे?",
+                faq4A: "पेमेंट पेजवर 'ऑफर कोड' पर्याय आहे, तिथे तुम्ही कोड टाकू शकता. सूट आपोआप लागू होईल.",
+                faq5Q: "मला कस्टमर केअरशी कसे संपर्क साधायचा?",
+                faq5A: "तुम्ही आमच्या टोल-फ्री नंबरवर कॉल करू शकता किंवा वरील फॉर्मद्वारे मेसेज पाठवू शकता. आम्ही २४ तासांत उत्तर देऊ.",
+                faq6Q: "पेमेंट पर्याय कोणकोणते आहेत?",
+                faq6A: "आम्ही सर्व प्रमुख क्रेडिट/डेबिट कार्ड, UPI (गूगल पे, फोनपे, पेटीएम), नेट बँकिंग आणि वॉलेट स्वीकारतो.",
+                
+                // सोशल
+                socialTitle: "आम्हाला फॉलो करा",
+                
+                // फूटर
+                footerAbout: "आमच्याबद्दल",
+                footerAboutText: "CineBook ही महाराष्ट्रातील सर्वात मोठी ऑनलाइन तिकीट बुकिंग सिस्टम आहे. १० लाख+ ग्राहक, ५००+ सिनेमा.",
+                footerQuickLinks: "जलद दुवे",
+                footerSupport: "मदत",
+                footerDownload: "डाउनलोड अ‍ॅप",
+                appText: "गूगल प्ले स्टोअर आणि अ‍ॅप स्टोअरवर उपलब्ध",
+                googlePlay: "गूगल प्ले",
+                appStore: "अ‍ॅप स्टोअर",
+                copyright: "© २०२४ CineBook. सर्व हक्क राखीव. महाराष्ट्र, भारत | ❤️ ने बनवले",
+                linkHome: "होम",
+                linkMovies: "चित्रपट",
+                linkOffers: "ऑफर्स",
+                linkContact: "संपर्क",
+                linkCareer: "करिअर",
+                faq: "FAQ",
+                support: "ग्राहक सेवा",
+                feedback: "अभिप्राय",
+                report: "समस्या नोंदवा"
+            },
+            hindi: {
+                home: "होम",
+                movies: "फिल्में",
+                offers: "ऑफर्स",
+                contact: "संपर्क",
+                mainTitle: "📞 संपर्क करें",
+                mainSubtitle: "आपके सवालों, सुझावों या सहायता के लिए हम २४/७ उपलब्ध हैं",
+                
+                addressTitle: "पता",
+                addressLine1: "CineBook ऑफिस, ५वीं मंजिल",
+                addressLine2: "फीनिक्स मॉल, कामगार नगर",
+                addressCity: "पुणे, महाराष्ट्र - ४११००१",
+                directionLink: "दिशा निर्देश",
+                
+                phoneTitle: "फोन नंबर",
+                phoneTiming: "सुबह ९ बजे से रात ९ बजे तक",
+                callNowLink: "अभी कॉल करें",
+                
+                emailTitle: "ईमेल",
+                emailResponse: "२४ घंटे में जवाब",
+                emailLink: "ईमेल भेजें",
+                
+                formTitle: "हमें संदेश भेजें",
+                firstName: "नाम",
+                lastName: "उपनाम",
+                email: "ईमेल",
+                phone: "मोबाइल नंबर",
+                subject: "विषय चुनें",
+                subjectDefault: "विषय चुनें",
+                subjectGeneral: "सामान्य जानकारी",
+                subjectBooking: "बुकिंग संबंधित",
+                subjectPayment: "भुगतान समस्या",
+                subjectOffer: "ऑफर संबंधित",
+                subjectFeedback: "प्रतिक्रिया",
+                subjectComplaint: "शिकायत",
+                message: "आपका संदेश",
+                submitBtn: "संदेश भेजें",
+                successText: "आपका संदेश सफलतापूर्वक भेज दिया गया है!",
+                
+                mapTitle: "हमारा स्थान",
+                hoursTitle: "व्यवसाय के घंटे",
+                monFri: "सोमवार - शुक्रवार",
+                monFriTime: "सुबह ९ बजे से रात ९ बजे तक",
+                saturday: "शनिवार",
+                saturdayTime: "सुबह १० बजे से रात १० बजे तक",
+                sunday: "रविवार",
+                sundayTime: "सुबह ११ बजे से रात ८ बजे तक",
+                
+                faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
+                faq1Q: "मैं अपनी बुकिंग कैसे रद्द कर सकता हूँ?",
+                faq1A: "आप 'माय बुकिंग' सेक्शन में जाकर अपनी बुकिंग रद्द कर सकते हैं। शो से २ घंटे पहले तक रद्द करने की सुविधा उपलब्ध है।",
+                faq2Q: "रिफंड कितने दिनों में मिलेगा?",
+                faq2A: "रद्द करने के बाद रिफंड ५-७ कार्य दिवसों में आपके मूल भुगतान स्रोत पर वापस कर दिया जाता है।",
+                faq3Q: "मैं एक बार में कितने टिकट बुक कर सकता हूँ?",
+                faq3A: "आप एक बुकिंग में अधिकतम ६ टिकट बुक कर सकते हैं। ग्रुप बुकिंग के लिए कृपया हमारी ग्राहक सेवा से संपर्क करें।",
+                faq4Q: "ऑफर कोड कैसे उपयोग करें?",
+                faq4A: "भुगतान पेज पर 'ऑफर कोड' विकल्प है, वहां आप कोड डाल सकते हैं। छूट स्वचालित रूप से लागू हो जाएगी।",
+                faq5Q: "मैं कस्टमर केयर से कैसे संपर्क करूं?",
+                faq5A: "आप हमारे टोल-फ्री नंबर पर कॉल कर सकते हैं या उपरोक्त फॉर्म के माध्यम से संदेश भेज सकते हैं। हम २४ घंटे में जवाब देंगे।",
+                faq6Q: "भुगतान विकल्प कौन से हैं?",
+                faq6A: "हम सभी प्रमुख क्रेडिट/डेबिट कार्ड, UPI (गूगल पे, फोनपे, पेटीएम), नेट बैंकिंग और वॉलेट स्वीकार करते हैं।",
+                
+                socialTitle: "हमें फॉलो करें",
+                
+                footerAbout: "हमारे बारे में",
+                footerAboutText: "CineBook महाराष्ट्र की सबसे बड़ी ऑनलाइन टिकट बुकिंग सिस्टम है। १० लाख+ ग्राहक, ५००+ सिनेमा।",
+                footerQuickLinks: "त्वरित लिंक",
+                footerSupport: "सहायता",
+                footerDownload: "ऐप डाउनलोड करें",
+                appText: "गूगल प्ले स्टोर और ऐप स्टोर पर उपलब्ध",
+                googlePlay: "गूगल प्ले",
+                appStore: "ऐप स्टोर",
+                copyright: "© २०२४ CineBook. सर्वाधिकार सुरक्षित। महाराष्ट्र, भारत | ❤️ से बनाया",
+                linkHome: "होम",
+                linkMovies: "फिल्में",
+                linkOffers: "ऑफर्स",
+                linkContact: "संपर्क",
+                linkCareer: "करिअर",
+                faq: "FAQ",
+                support: "ग्राहक सेवा",
+                feedback: "प्रतिक्रिया",
+                report: "समस्या रिपोर्ट करें"
+            },
+            english: {
+                home: "Home",
+                movies: "Movies",
+                offers: "Offers",
+                contact: "Contact",
+                mainTitle: "📞 Contact Us",
+                mainSubtitle: "We are available 24/7 for your questions, suggestions, or assistance",
+                
+                addressTitle: "Address",
+                addressLine1: "CineBook Office, 5th Floor",
+                addressLine2: "Phoenix Mall, Kamgar Nagar",
+                addressCity: "Pune, Maharashtra - 411001",
+                directionLink: "Get Directions",
+                
+                phoneTitle: "Phone Number",
+                phoneTiming: "9 AM to 9 PM",
+                callNowLink: "Call Now",
+                
+                emailTitle: "Email",
+                emailResponse: "Reply within 24 hours",
+                emailLink: "Send Email",
+                
+                formTitle: "Send Us a Message",
+                firstName: "First Name",
+                lastName: "Last Name",
+                email: "Email",
+                phone: "Mobile Number",
+                subject: "Select Subject",
+                subjectDefault: "Select Subject",
+                subjectGeneral: "General Inquiry",
+                subjectBooking: "Booking Related",
+                subjectPayment: "Payment Issue",
+                subjectOffer: "Offer Related",
+                subjectFeedback: "Feedback",
+                subjectComplaint: "Complaint",
+                message: "Your Message",
+                submitBtn: "Send Message",
+                successText: "Your message has been sent successfully!",
+                
+                mapTitle: "Our Location",
+                hoursTitle: "Business Hours",
+                monFri: "Monday - Friday",
+                monFriTime: "9 AM to 9 PM",
+                saturday: "Saturday",
+                saturdayTime: "10 AM to 10 PM",
+                sunday: "Sunday",
+                sundayTime: "11 AM to 8 PM",
+                
+                faqTitle: "Frequently Asked Questions",
+                faq1Q: "How can I cancel my booking?",
+                faq1A: "You can cancel your booking by going to 'My Booking' section. Cancellation is available up to 2 hours before the show.",
+                faq2Q: "How long does refund take?",
+                faq2A: "After cancellation, refund is returned to your original payment source within 5-7 business days.",
+                faq3Q: "How many tickets can I book at once?",
+                faq3A: "You can book maximum 6 tickets in one booking. For group bookings, please contact our customer service.",
+                faq4Q: "How to use offer codes?",
+                faq4A: "There is an 'Offer Code' option on the payment page, where you can enter the code. Discount will be applied automatically.",
+                faq5Q: "How do I contact customer care?",
+                faq5A: "You can call our toll-free number or send a message through the form above. We will respond within 24 hours.",
+                faq6Q: "What are the payment options?",
+                faq6A: "We accept all major credit/debit cards, UPI (Google Pay, PhonePe, PayTM), net banking, and wallets.",
+                
+                socialTitle: "Follow Us",
+                
+                footerAbout: "About Us",
+                footerAboutText: "CineBook is Maharashtra's largest online ticket booking system. 1M+ Customers, 500+ Cinemas.",
+                footerQuickLinks: "Quick Links",
+                footerSupport: "Support",
+                footerDownload: "Download App",
+                appText: "Available on Google Play Store & App Store",
+                googlePlay: "Google Play",
+                appStore: "App Store",
+                copyright: "© 2024 CineBook. All rights reserved. Maharashtra, India | Made with ❤️",
+                linkHome: "Home",
+                linkMovies: "Movies",
+                linkOffers: "Offers",
+                linkContact: "Contact",
+                linkCareer: "Career",
+                faq: "FAQ",
+                support: "Customer Support",
+                feedback: "Feedback",
+                report: "Report Issue"
+            }
+        };
+
+        let currentLanguage = 'marathi';
+        let cartCount = 0;
+
+        // भाषा बदला
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            
+            document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`lang${lang.charAt(0).toUpperCase() + lang.slice(1)}`).classList.add('active');
+            
+            const data = languageData[lang];
+            
+            // नेव्हिगेशन
+            document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> <span class="nav-text">${data.home}</span>`;
+            document.getElementById('navMovies').innerHTML = `<i class="fas fa-film"></i> <span class="nav-text">${data.movies}</span>`;
+            document.getElementById('navOffers').innerHTML = `<i class="fas fa-tags"></i> <span class="nav-text">${data.offers}</span>`;
+            document.getElementById('navContact').innerHTML = `<i class="fas fa-phone"></i> <span class="nav-text">${data.contact}</span>`;
+            
+            // हेडर
+            document.getElementById('mainTitle').innerHTML = data.mainTitle;
+            document.getElementById('mainSubtitle').innerHTML = data.mainSubtitle;
+            
+            // कॉन्टॅक्ट इन्फो
+            document.getElementById('addressTitle').innerHTML = data.addressTitle;
+            document.getElementById('addressLine1').innerHTML = data.addressLine1;
+            document.getElementById('addressLine2').innerHTML = data.addressLine2;
+            document.getElementById('addressCity').innerHTML = data.addressCity;
+            document.getElementById('directionLink').innerHTML = `<i class="fas fa-directions"></i> <span>${data.directionLink}</span>`;
+            
+            document.getElementById('phoneTitle').innerHTML = data.phoneTitle;
+            document.getElementById('phoneTiming').innerHTML = data.phoneTiming;
+            document.getElementById('callNowLink').innerHTML = `<i class="fas fa-phone"></i> <span>${data.callNowLink}</span>`;
+            
+            document.getElementById('emailTitle').innerHTML = data.emailTitle;
+            document.getElementById('emailResponse').innerHTML = data.emailResponse;
+            document.getElementById('emailLink').innerHTML = `<i class="fas fa-envelope"></i> <span>${data.emailLink}</span>`;
+            
+            // फॉर्म
+            document.getElementById('formTitle').innerHTML = data.formTitle;
+            document.getElementById('firstName').placeholder = data.firstName;
+            document.getElementById('lastName').placeholder = data.lastName;
+            document.getElementById('email').placeholder = data.email;
+            document.getElementById('phone').placeholder = data.phone;
+            
+            const subjectSelect = document.getElementById('subject');
+            subjectSelect.options[0].text = data.subjectDefault;
+            subjectSelect.options[1].text = data.subjectGeneral;
+            subjectSelect.options[2].text = data.subjectBooking;
+            subjectSelect.options[3].text = data.subjectPayment;
+            subjectSelect.options[4].text = data.subjectOffer;
+            subjectSelect.options[5].text = data.subjectFeedback;
+            subjectSelect.options[6].text = data.subjectComplaint;
+            
+            document.getElementById('message').placeholder = data.message;
+            document.getElementById('submitBtn').innerHTML = `<span>${data.submitBtn}</span> <i class="fas fa-paper-plane"></i>`;
+            document.getElementById('successText').innerHTML = data.successText;
+            
+            // मॅप
+            document.getElementById('mapTitle').innerHTML = `<i class="fas fa-map-marked-alt"></i> <span>${data.mapTitle}</span>`;
+            document.getElementById('hoursTitle').innerHTML = `<i class="fas fa-clock"></i> <span>${data.hoursTitle}</span>`;
+            document.getElementById('monFri').innerHTML = data.monFri;
+            document.getElementById('monFriTime').innerHTML = data.monFriTime;
+            document.getElementById('saturday').innerHTML = data.saturday;
+            document.getElementById('saturdayTime').innerHTML = data.saturdayTime;
+            document.getElementById('sunday').innerHTML = data.sunday;
+            document.getElementById('sundayTime').innerHTML = data.sundayTime;
+            
+            // FAQ
+            document.getElementById('faqTitle').innerHTML = data.faqTitle;
+            document.getElementById('faq1Q').innerHTML = data.faq1Q;
+            document.getElementById('faq1A').innerHTML = data.faq1A;
+            document.getElementById('faq2Q').innerHTML = data.faq2Q;
+            document.getElementById('faq2A').innerHTML = data.faq2A;
+            document.getElementById('faq3Q').innerHTML = data.faq3Q;
+            document.getElementById('faq3A').innerHTML = data.faq3A;
+            document.getElementById('faq4Q').innerHTML = data.faq4Q;
+            document.getElementById('faq4A').innerHTML = data.faq4A;
+            document.getElementById('faq5Q').innerHTML = data.faq5Q;
+            document.getElementById('faq5A').innerHTML = data.faq5A;
+            document.getElementById('faq6Q').innerHTML = data.faq6Q;
+            document.getElementById('faq6A').innerHTML = data.faq6A;
+            
+            // सोशल
+            document.getElementById('socialTitle').innerHTML = data.socialTitle;
+            
+            // फूटर
+            document.getElementById('footerAbout').innerHTML = data.footerAbout;
+            document.getElementById('footerAboutText').innerHTML = data.footerAboutText;
+            document.getElementById('footerQuickLinks').innerHTML = data.footerQuickLinks;
+            document.getElementById('footerSupport').innerHTML = data.footerSupport;
+            document.getElementById('footerDownload').innerHTML = data.footerDownload;
+            document.getElementById('appText').innerHTML = data.appText;
+            document.getElementById('googlePlay').innerHTML = data.googlePlay;
+            document.getElementById('appStore').innerHTML = data.appStore;
+            document.getElementById('copyright').innerHTML = data.copyright;
+            
+            document.getElementById('linkHome').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkHome}</span>`;
+            document.getElementById('linkMovies').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkMovies}</span>`;
+            document.getElementById('linkOffers').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkOffers}</span>`;
+            document.getElementById('linkContact').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkContact}</span>`;
+            document.getElementById('linkCareer').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.linkCareer}</span>`;
+            document.getElementById('faqLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.faq}</span>`;
+            document.getElementById('supportLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.support}</span>`;
+            document.getElementById('feedbackLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.feedback}</span>`;
+            document.getElementById('reportLink').innerHTML = `<i class="fas fa-chevron-right"></i> <span>${data.report}</span>`;
+        }
+
+        // FAQ टॉगल
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+        }
+
+        // फॉर्म सबमिट
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // फॉर्म व्हॅलिडेशन
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!firstName || !lastName || !email || !phone || !subject || !message) {
+                alert(currentLanguage === 'english' ? '❌ Please fill all fields!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया सभी फ़ील्ड भरें!' : 
+                      '❌ कृपया सर्व फील्ड्स भरा!');
+                return;
+            }
+            
+            if (!email.includes('@') || !email.includes('.')) {
+                alert(currentLanguage === 'english' ? '❌ Please enter a valid email!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया वैध ईमेल दर्ज करें!' : 
+                      '❌ कृपया वैध ईमेल टाका!');
+                return;
+            }
+            
+            if (!/^\d{10}$/.test(phone)) {
+                alert(currentLanguage === 'english' ? '❌ Please enter a valid 10-digit phone number!' : 
+                      currentLanguage === 'hindi' ? '❌ कृपया वैध 10 अंकों का फोन नंबर दर्ज करें!' : 
+                      '❌ कृपया वैध 10 अंकांचा फोन नंबर टाका!');
+                return;
+            }
+            
+            // सक्सेस मेसेज दाखवा
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            
+            // फॉर्म रीसेट करा
+            event.target.reset();
+            
+            // ३ सेकंदांनी सक्सेस मेसेज हाईड करा
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 3000);
+        }
+
+        // कार्ट व्यू
+        function viewCart() {
+            const msg = currentLanguage === 'english' 
+                ? `🛒 You have ${cartCount} items in cart`
+                : (currentLanguage === 'hindi' 
+                    ? `🛒 आपके पास ${cartCount} आइटम हैं`
+                    : `🛒 तुमच्याकडे ${cartCount} आयटम आहेत`);
+            alert(msg);
+        }
+
+        // पेज लोड झाल्यावर
+        window.onload = function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'marathi';
+            changeLanguage(savedLang);
+        };
+
+        // स्क्रोल इफेक्ट
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(0,0,0,0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'rgba(0,0,0,0.8)';
+                navbar.style.backdropFilter = 'blur(15px)';
+            }
+        });
+
+        // लिंक्स क्लिक इव्हेंट
+        document.querySelectorAll('a[href="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const msg = currentLanguage === 'english' 
+                    ? '🚧 This page is under construction!'
+                    : (currentLanguage === 'hindi' 
+                        ? '🚧 यह पेज निर्माणाधीन है!'
+                        : '🚧 हे पेज बांधकाम सुरू आहे!');
+                alert(msg);
+            });
+        });
+    </script>
+</body>
+</html>
